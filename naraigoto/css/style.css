@@ -83,6 +83,11 @@ h3 { font-size: 16px; margin: 28px 0 6px; }
 .rank-list .rank { font-size: 22px; }
 .rank-list .val { font-size: 20px; font-weight: 700; }
 .rank-list .r-meta { margin: 0; }
+.kiji-list { padding-left: 0; list-style: none; margin: 20px 0 8px; }
+.kiji-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+.kiji-list li a { font-weight: 700; }
+.kiji-list li p { margin: 4px 0 0; }
+.kiji-list .kiji-empty { color: var(--sub); }
 
 .table-scroll { overflow-x: auto; }
 .cmp { border-collapse: collapse; min-width: 100%; font-size: 14px; }

@@ -356,6 +356,26 @@
             }).join('') + '</tbody>';
     }
 
+    // 取材記事の一覧（習い事と学校。interview.article があるものだけ、新しい順）
+    function renderKiji() {
+        var items = schools.concat(gakko).filter(function (s) {
+            return s.interview && s.interview.article;
+        }).sort(function (a, b) {
+            return (b.interview.date || '') > (a.interview.date || '') ? 1 : -1;
+        });
+        var el = document.getElementById('kijiList');
+        if (!items.length) {
+            el.innerHTML = '<li class="kiji-empty">いま取材の準備をしています。記事ができた教室・学校から、ここに並べます。</li>';
+            return;
+        }
+        el.innerHTML = items.map(function (s) {
+            var kind = s.category || s.type || '';
+            return '<li><a href="' + esc(s.interview.article) + '">' + esc(s.name.replace('尼崎市立', '')) + '</a>' +
+                '<p class="r-meta">' + esc(kind) + '｜' + esc(s.area) + (s.interview.date ? '｜' + esc(s.interview.date) + ' 取材' : '') + '</p>' +
+                (s.interview.summary ? '<p>' + esc(s.interview.summary) + '</p>' : '') + '</li>';
+        }).join('');
+    }
+
     document.addEventListener('click', function (e) {
         if (!e.target.classList.contains('near')) return;
         var g = gakkoById(e.target.dataset.id);
@@ -442,6 +462,7 @@
             schools = data;
             gakko = both[1];
             renderGakko();
+            renderKiji();
             var done = data.filter(function (s) { return s.interview.status === '取材済み'; }).length;
             var cats = {};
             data.forEach(function (s) { cats[s.category] = 1; });
