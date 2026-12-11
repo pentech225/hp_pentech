@@ -1154,7 +1154,11 @@
     <section class="reservation-section">
         <div class="container">
             <h2 class="reservation-title">📋 無料体験予約</h2>
-            
+            <div id="notice-3d" style="display: none; margin: 0 0 20px; line-height: 1.8;">
+                <p style="margin: 0 0 8px;"><strong>教室で3Dプリンターを体験できます。</strong>パソコンで形を作り、3Dプリンターで印刷します（作品は後日お渡しします）。</p>
+                <p style="margin: 0; font-size: 0.9rem; color: #666;">1回1組・先着順です。表に「〇」がある時間だけ選べます。枠が埋まりしだい締め切ります。お申し込みのあと、教室からお電話で日時を確定します。</p>
+            </div>
+
             <div class="reservation-form">
                 <!-- 学校区別選択セクション -->
                 <div class="school-type-selection-section" id="school-type-selection-section">
@@ -1381,6 +1385,23 @@
     <script src="config.js"></script>
     
     <script>
+        // 3Dプリンター体験モード（年賀状のQR: reserve.html?from=nenga3d）
+        // 通常はカレンダーの「体験可能枠」だけを表示。3Dモードは「3D体験枠」だけを表示する。
+        // 枠の数＝受ける組数。予約が決まったら、その予定の名前を「3D体験 予約済」に変えると埋まる。
+        const PAGE_PARAMS = new URLSearchParams(location.search);
+        const MODE_3D = (PAGE_PARAMS.get('from') || '') === 'nenga3d';
+        const SLOT_KEYWORD = MODE_3D ? '3D体験枠' : '体験可能枠';
+        const SUBJECT_PREFIX = MODE_3D ? '【3Dプリンター体験】' : '';
+        if (MODE_3D) {
+            document.title = '3Dプリンター体験の予約 | iTeen 武庫之荘校';
+            document.addEventListener('DOMContentLoaded', () => {
+                const t = document.querySelector('.reservation-title');
+                if (t) t.textContent = '3Dプリンター体験の予約';
+                const n = document.getElementById('notice-3d');
+                if (n) n.style.display = 'block';
+            });
+        }
+
         // 時間スロット（7:00-22:00、1時間単位）
         const timeSlots = [];
         for (let hour = 7; hour <= 22; hour++) {
@@ -1540,7 +1561,7 @@
                         const eventTitle = event.summary || '';
                         
                         // 「体験可能枠」というタイトルのイベントを読み込んで処理
-                        if (eventTitle.includes('体験可能枠')) {
+                        if (eventTitle.includes(SLOT_KEYWORD)) {
                             availableSlotCount++;
                             console.log(`\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
                             console.log(`📅 体験可能枠イベント #${availableSlotCount} を読み込み中...`);
@@ -1650,7 +1671,7 @@
                         const eventTitle = event.summary || '';
                         
                         // 「体験可能枠」のイベントはスキップ（既に処理済み）
-                        if (eventTitle.includes('体験可能枠')) {
+                        if (eventTitle.includes(SLOT_KEYWORD)) {
                             return; // このイベントは予約不可リストに追加しない
                         }
                         
@@ -1694,7 +1715,7 @@
                     } else if (event.start && event.start.date) {
                         // 終日イベントはスキップ
                         const eventTitle = event.summary || '';
-                        if (eventTitle.includes('体験可能枠')) {
+                        if (eventTitle.includes(SLOT_KEYWORD)) {
                             console.log(`ℹ️ 終日イベント "${eventTitle}" は体験可能枠のため、予約可能として扱います`);
                         } else {
                             console.log(`ℹ️ 終日イベント "${eventTitle}" はスキップしました`);
@@ -2403,7 +2424,7 @@
             // メール送信パラメータ
             const emailData = {
                 to: CONFIG.EMAIL,
-                subject: '無料体験予約のお申し込み',
+                subject: SUBJECT_PREFIX + '無料体験予約のお申し込み',
                 date: selectedDateTimes.length > 0 ? formatDateDisplay(selectedDateTimes[0].date) : '',
                 time: selectedDateTimes.length > 0 ? selectedDateTimes[0].time : '',
                 date_raw: selectedDateTimes.length > 0 ? selectedDateTimes[0].date : '',
@@ -2414,7 +2435,7 @@
                 phone: phoneNumber,
                 email: emailAddress || '未入力',
                 message: messageText || 'なし',
-                body: `無料体験予約のお申し込みがありました。
+                body: `${SUBJECT_PREFIX}無料体験予約のお申し込みがありました。
 
 お子様のお名前: ${childName}
 電話番号: ${phoneNumber}
@@ -2638,7 +2659,7 @@ iTeen 武庫之荘校
                 `${index + 1}. ${formatDateDisplay(dt.date)} ${formatTimeDisplay(dt.time)}`
             ).join('\n');
             
-            const subject = encodeURIComponent('無料体験予約のお申し込み');
+            const subject = encodeURIComponent(SUBJECT_PREFIX + '無料体験予約のお申し込み');
             const body = encodeURIComponent(
                 `無料体験予約のお申し込み\n\n` +
                 `お子様のお名前: ${childName}\n` +
