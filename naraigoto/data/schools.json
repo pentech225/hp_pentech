@@ -3757,7 +3757,7 @@
   "category": "学習塾",
   "style": "個別",
   "address": "兵庫県尼崎市南塚口町1-10-1 1F",
-  "area": "立花",
+  "area": "塚口",
   "agesText": "小1〜高3・既卒生",
   "ageMin": 6,
   "ageMax": 17,
@@ -6419,7 +6419,7 @@
   "category": "学習塾",
   "style": "自立学習",
   "address": "兵庫県尼崎市猪名寺2丁目2-1",
-  "area": "塚口",
+  "area": "園田",
   "agesText": "幼児〜高校生（教室により異なる）",
   "ageMin": 3,
   "ageMax": 16,
@@ -10183,7 +10183,7 @@
   "name": "阪神受験指導会",
   "category": "学習塾",
   "address": "兵庫県尼崎市南塚口町1丁目17-2",
-  "area": "立花",
+  "area": "塚口",
   "sources": [
    {
     "label": "塾ナビ 阪神受験指導会",
@@ -11365,7 +11365,7 @@
   "brand": "ECCジュニア",
   "category": "英会話",
   "address": "兵庫県尼崎市上ノ島町1-14-35",
-  "area": "立花",
+  "area": "武庫之荘",
   "agesText": "幼児〜中学生",
   "ageMax": 14,
   "website": {
@@ -12794,7 +12794,7 @@
   "brand": "園田珠算学院",
   "category": "そろばん",
   "address": "兵庫県尼崎市南清水20-14",
-  "area": "塚口",
+  "area": "園田",
   "sources": [
    {
     "label": "日本珠算連盟 そろばん教室検索",
@@ -16214,7 +16214,7 @@
   "name": "わずみピアノ教室",
   "category": "ピアノ・音楽",
   "address": "兵庫県尼崎市南清水",
-  "area": "塚口",
+  "area": "園田",
   "sources": [
    {
     "label": "エキテン 尼崎市のピアノ教室",
@@ -17752,7 +17752,7 @@
   "brand": "忍者ナイン",
   "category": "体操",
   "address": "兵庫県尼崎市南塚口町1-11-20 1階 T-raumスタジオ",
-  "area": "立花",
+  "area": "塚口",
   "agesText": "年中〜小学6年生",
   "ageMin": 4,
   "ageMax": 12,
@@ -20647,7 +20647,7 @@
   "sport": "水泳",
   "address": "兵庫県尼崎市南塚口町",
   "addressNote": "番地は未確認",
-  "area": "立花",
+  "area": "塚口",
   "agesText": "3歳〜12歳",
   "ageMin": 3,
   "ageMax": 12,
