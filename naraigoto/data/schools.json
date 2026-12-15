@@ -1974,7 +1974,7 @@
   "category": "学習塾",
   "style": "個別",
   "address": "兵庫県尼崎市昭和通1-8-14ソリッソ大物1階101号",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "小2〜高3",
   "ageMin": 7,
   "ageMax": 17,
@@ -2551,7 +2551,7 @@
   "category": "学習塾",
   "style": "個別",
   "address": "兵庫県尼崎市崇徳院1丁目18-3サンライフキョウエイ1階",
-  "area": "立花",
+  "area": "出屋敷・南部",
   "agesText": "小3〜高3・既卒生",
   "ageMin": 8,
   "ageMax": 17,
@@ -9819,7 +9819,7 @@
   "name": "知愛塾",
   "category": "学習塾",
   "address": "兵庫県尼崎市梶ケ島3-15",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "塾ナビ 知愛塾",
@@ -10357,7 +10357,7 @@
   "brand": "21世紀塾",
   "category": "学習塾",
   "address": "兵庫県尼崎市杭瀬本町2丁目2-1",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "塾ナビ 21世紀塾",
@@ -10626,7 +10626,7 @@
   "name": "グリュッチ学習教室",
   "category": "学習塾",
   "address": "兵庫県尼崎市杭瀬北新町4丁目1-5",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "iタウンページ グリュッチ学習教室",
@@ -10780,7 +10780,7 @@
   "name": "個別スタイルONESTUDY",
   "category": "学習塾",
   "address": "兵庫県尼崎市昭和通1丁目18-3",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "iタウンページ 個別スタイルONESTUDY",
@@ -11249,7 +11249,7 @@
   "brand": "ECCジュニア",
   "category": "英会話",
   "address": "兵庫県尼崎市杭瀬北新町4-3-16",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "幼児〜中学生",
   "ageMax": 14,
   "website": {
@@ -11278,7 +11278,7 @@
   "brand": "ECCジュニア",
   "category": "英会話",
   "address": "兵庫県尼崎市杭瀬北新町3-1-25",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "幼児〜中学生",
   "ageMax": 14,
   "website": {
@@ -12846,7 +12846,7 @@
   "name": "山元珠算道場",
   "category": "そろばん",
   "address": "兵庫県尼崎市杭瀬北新町2-5-9",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "日本珠算連盟 そろばん教室検索",
@@ -12900,7 +12900,7 @@
   "name": "松本珠算学院",
   "category": "そろばん",
   "address": "兵庫県尼崎市北大物町17-2",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "日本珠算連盟 そろばん教室検索",
@@ -13352,7 +13352,7 @@
   "name": "尼崎・珠算専攻学院 杭瀬北新町教室",
   "category": "そろばん",
   "address": "兵庫県尼崎市杭瀬北新町3-2-54",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "コドモブースター",
@@ -15707,7 +15707,7 @@
   "name": "音の輪音楽教室",
   "category": "ピアノ・音楽",
   "address": "兵庫県尼崎市杭瀬南新町4-3-9",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "コドモブースター 尼崎市のギター教室",
@@ -16430,7 +16430,7 @@
   "name": "杭瀬ダンススクール",
   "category": "ダンス",
   "address": "兵庫県尼崎市杭瀬北新町3-2-54",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "sources": [
    {
     "label": "コドモブースター 尼崎市のダンス教室",
@@ -18141,7 +18141,7 @@
   "sport": "サッカー",
   "address": "兵庫県尼崎市杭瀬南新町4丁目1番34号（浦風小学校）",
   "addressNote": "練習場所（ほかにベイコム陸上競技場サブグラウンド）",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "年長〜小学生",
   "ageMin": 5,
   "ageMax": 12,
@@ -18221,7 +18221,7 @@
   "sport": "サッカー",
   "address": "兵庫県尼崎市杭瀬南新町4丁目1番34号（浦風小学校）",
   "addressNote": "練習場所",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "5歳〜12歳",
   "ageMin": 5,
   "ageMax": 12,
@@ -19327,7 +19327,7 @@
   "sport": "野球",
   "address": "兵庫県尼崎市杭瀬北新町2丁目6番1号（杭瀬小学校）",
   "addressNote": "練習場所",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "年長〜小6",
   "ageMin": 5,
   "ageMax": 12,
@@ -19501,7 +19501,7 @@
   "category": "武道",
   "sport": "空手",
   "address": "兵庫県尼崎市杭瀬北新町3-2-54",
-  "area": "JR尼崎",
+  "area": "阪神尼崎",
   "agesText": "4歳〜15歳",
   "ageMin": 4,
   "ageMax": 15,
