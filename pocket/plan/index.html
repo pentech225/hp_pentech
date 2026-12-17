@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script src="/ga4-tracking.js"></script>
+<meta charset="utf-8">
+<meta name="description" content="ポケット社長室のお申し込み画面の見本（下書き）。料金プランの選択から完了まで。">
+<link rel="canonical" href="https://www.pentech.info/pocket/plan/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポケット社長室 お申し込み（料金プラン選択・下書き）</title>
+<!-- 下書き（見本）。入力はどこにも送らず、決済もつながっていない。 -->
+<style>
+  * { box-sizing: border-box; border-radius: 0; }
+  body { margin: 0; font-family: "Yu Gothic", "YuGothic", "Meiryo", sans-serif; color: #1F2933; background: #FFFFFF; line-height: 1.6; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+  .brand { text-align: center; font-size: 22px; font-weight: bold; letter-spacing: .04em; margin: 8px 0 20px; }
+  .brand span { color: #12355B; }
+
+  /* 4段の進み */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; margin: 0 0 28px; padding: 0; list-style: none; }
+  .steps::before { content: ""; position: absolute; top: 9px; left: 12.5%; right: 12.5%; height: 3px; background: #D3D9E0; }
+  .steps li { position: relative; text-align: center; font-size: 13px; color: #52606D; padding-top: 28px; }
+  .steps li::before { content: ""; position: absolute; top: 0; left: 50%; width: 20px; height: 20px; margin-left: -10px; background: #D3D9E0; border-radius: 50%; }
+  .steps li.now { color: #12355B; font-weight: bold; }
+  .steps li.now::before { background: #12355B; }
+
+  .lead { text-align: center; font-size: 18px; margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #12355B; }
+
+  /* 月額・年額の切りかえ */
+  .term { display: flex; justify-content: center; margin: 0 0 8px; }
+  .term button { font: inherit; font-size: 15px; padding: 10px 28px; border: 1px solid #12355B; background: #FFFFFF; color: #12355B; cursor: pointer; }
+  .term button + button { border-left: none; }
+  .term button.on { background: #12355B; color: #FFFFFF; font-weight: bold; }
+  .term-note { text-align: center; font-size: 12px; color: #52606D; margin: 0 0 8px; }
+
+  /* プランのカード */
+  .group { font-size: 14px; font-weight: bold; color: #52606D; margin: 22px 0 8px; }
+  .cards { display: grid; gap: 16px; }
+  .cards.p4 { grid-template-columns: repeat(4, 1fr); }
+  .cards.p2 { grid-template-columns: repeat(2, 1fr); max-width: 50%; }
+  .card { position: relative; border: 1px solid #C9D2DC; background: #FFFFFF; display: flex; flex-direction: column; cursor: pointer; margin-top: 14px; }
+  .card .head { background: #F5F8FB; padding: 18px 14px 14px; text-align: center; border-bottom: 1px solid #E3E8EE; }
+  .card .nm { font-size: 20px; font-weight: bold; }
+  .card .tag { font-size: 12px; color: #52606D; min-height: 38px; margin-top: 4px; }
+  .card .body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+  .card .pr { text-align: center; font-size: 13px; color: #52606D; }
+  .card .pr b { font-size: 24px; color: #1F2933; margin: 0 2px; }
+  .card .sub { text-align: center; font-size: 12px; color: #52606D; min-height: 20px; }
+  .card .pick { font: inherit; font-size: 15px; font-weight: bold; margin: 12px 0; padding: 10px; width: 100%; border: 1px solid #9AA5B1; background: #FFFFFF; color: #12355B; cursor: pointer; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .card li { margin: 3px 0; }
+  .card.sel { border: 2px solid #12355B; background: #EAF2FB; }
+  .card.sel .head { background: #D9E8F7; }
+  .card.sel .pick { background: #12355B; color: #FFFFFF; border-color: #12355B; }
+  .card .rec { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #E07A2E; color: #FFFFFF; font-size: 13px; font-weight: bold; padding: 3px 14px; white-space: nowrap; }
+  .card .rec::after { content: ""; position: absolute; bottom: -6px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #E07A2E; border-bottom: none; }
+
+  /* 選んだ内容と次へ */
+  .sum { margin: 28px 0 0; padding: 16px; background: #F5F7FA; border: 1px solid #DDE3EA; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .sum .what { font-size: 15px; }
+  .sum .what b { font-size: 18px; color: #12355B; }
+  .next { font: inherit; font-size: 16px; font-weight: bold; padding: 12px 36px; background: #9AA5B1; color: #FFFFFF; border: none; cursor: not-allowed; }
+  .next.on { background: #12355B; cursor: pointer; }
+  .back { font: inherit; font-size: 15px; padding: 12px 28px; background: #FFFFFF; color: #12355B; border: 1px solid #9AA5B1; cursor: pointer; }
+  .link { font: inherit; font-size: 14px; background: none; border: none; color: #1D5FA8; text-decoration: underline; cursor: pointer; padding: 0; }
+  .chosen { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: #EAF2FB; border: 1px solid #12355B; font-size: 15px; }
+  .chosen b { color: #12355B; font-size: 17px; }
+  .row { margin: 0 0 16px; }
+  .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .row label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+  .row label.inline { display: flex; align-items: center; gap: 6px; font-weight: normal; margin-top: 6px; cursor: pointer; }
+  .row input[type=text], .row input[type=email], .row input[type=password], .row input[type=tel] { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid #9AA5B1; background: #FFFFFF; }
+  .row input.bad { border-color: #C62828; background: #FFF5F5; }
+  .req { display: inline-block; background: #C62828; color: #FFFFFF; font-size: 11px; padding: 0 6px; margin-left: 4px; font-weight: bold; }
+  .opt { display: inline-block; background: #9AA5B1; color: #FFFFFF; font-size: 11px; padding: 0 6px; margin-left: 4px; font-weight: bold; }
+  .hint { font-size: 12px; color: #52606D; margin: 4px 0 0; }
+  .err { font-size: 13px; color: #C62828; margin: 4px 0 0; min-height: 0; }
+  .err:empty { display: none; }
+  .pay { margin: 0; padding: 12px 16px; background: #F5F7FA; border: 1px solid #DDE3EA; font-size: 14px; }
+  h2 .fix { float: right; font-size: 14px; font-weight: normal; }
+  table.conf { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.conf th, table.conf td { border: 1px solid #C9D2DC; padding: 10px 12px; text-align: left; vertical-align: top; }
+  table.conf th { background: #F5F8FB; width: 32%; font-weight: bold; white-space: nowrap; }
+  table.conf td.none { color: #9AA5B1; }
+  table.conf { table-layout: fixed; }
+  table.conf td, .done b { overflow-wrap: anywhere; }
+  @media (max-width: 600px) { table.conf th { white-space: normal; width: 38%; } }
+  .done { padding: 20px; background: #F5F7FA; border: 1px solid #DDE3EA; font-size: 15px; }
+  .done p { margin: 0 0 10px; }
+  .common { font-size: 12px; color: #52606D; margin: 10px 0 0; }
+  .draft { font-size: 12px; color: #7B8794; margin: 24px 0 0; text-align: center; }
+
+  @media (max-width: 900px) {
+    .cards.p4 { grid-template-columns: repeat(2, 1fr); }
+    .cards.p2 { max-width: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 16px 12px 40px; }
+    .brand { font-size: 18px; }
+    .steps li { font-size: 11px; }
+    .lead { font-size: 16px; }
+    .cards.p4, .cards.p2 { grid-template-columns: 1fr; }
+    .card .tag { min-height: 0; }
+    .sum { flex-direction: column-reverse; align-items: stretch; }
+    .next, .back { width: 100%; }
+    .row.two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span>ポケット社長室</span> お申し込み</div>
+
+  <ol class="steps">
+    <li class="now">プラン選択</li>
+    <li>アカウント情報</li>
+    <li>確認</li>
+    <li>完了</li>
+  </ol>
+
+  <section id="step1">
+  <p class="lead">プランを選んでください。</p>
+
+  <h2>料金プラン</h2>
+  <div class="term" role="group" aria-label="支払いの単位">
+    <button type="button" class="on" data-term="m">月額</button>
+    <button type="button" data-term="y">年額（2か月分お得）</button>
+  </div>
+  <p class="term-note">年額は月額×10（12か月使えて10か月分のお支払い）。表示はすべて税込。</p>
+
+  <div class="group">個人で使う</div>
+  <div class="cards p4" id="cards-personal"></div>
+
+  <div class="group">会社で使う</div>
+  <div class="cards p2" id="cards-team"></div>
+
+  <div class="sum">
+    <div class="what">選んだプラン：<b id="sum-name"></b>　<span id="sum-price"></span></div>
+    <button type="button" class="next on" id="to2">次へ（アカウント情報）</button>
+  </div>
+  <p class="common">共通：初期費用0円・いつでも解約・有料プランは1週間無料。Claudeとの契約・設定・セキュリティはこちらで持つ「お任せ型」。</p>
+  </section>
+
+  <section id="step2" hidden>
+  <p class="lead">アカウント情報を入力してください。</p>
+
+  <div class="chosen">
+    <div>選んだプラン：<b id="c-name"></b>　<span id="c-price"></span></div>
+    <button type="button" class="link" id="back1">プランを変える</button>
+  </div>
+
+  <h2>ご利用になる方</h2>
+  <form id="acct" novalidate autocomplete="off">
+    <div class="row" id="row-org" hidden>
+      <label for="f-org">会社名・屋号 <span class="req">必須</span></label>
+      <input id="f-org" type="text" placeholder="例：株式会社○○">
+      <p class="err"></p>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="f-name">お名前 <span class="req">必須</span></label>
+        <input id="f-name" type="text" placeholder="例：山田 太郎">
+        <p class="err"></p>
+      </div>
+      <div>
+        <label for="f-kana">ふりがな <span class="req">必須</span></label>
+        <input id="f-kana" type="text" placeholder="例：やまだ たろう">
+        <p class="err"></p>
+      </div>
+    </div>
+    <div class="row">
+      <label for="f-mail">メールアドレス <span class="req">必須</span></label>
+      <input id="f-mail" type="email" inputmode="email" placeholder="例：taro@example.com">
+      <p class="hint">ログインと、朝のまとめ・お知らせの受け取りに使います。</p>
+      <p class="err"></p>
+    </div>
+    <div class="row">
+      <label for="f-pass">パスワード <span class="req">必須</span></label>
+      <input id="f-pass" type="password" placeholder="8文字以上・英字と数字をまぜる">
+      <label class="inline"><input type="checkbox" id="f-show"> パスワードを表示する</label>
+      <p class="err"></p>
+    </div>
+    <div class="row">
+      <label for="f-tel">電話番号 <span class="opt">任意</span></label>
+      <input id="f-tel" type="tel" inputmode="tel" placeholder="例：090-1234-5678">
+      <p class="hint">設定のお手伝いで連絡するときだけ使います。</p>
+      <p class="err"></p>
+    </div>
+
+    <h2>秘書の設定</h2>
+    <div class="row">
+      <label for="f-hisho">秘書の名前 <span class="opt">任意</span></label>
+      <input id="f-hisho" type="text" placeholder="例：アキ（あとで変えられます）">
+      <p class="hint" id="hisho-hint"></p>
+    </div>
+    <div class="row">
+      <label for="f-call">あなたの呼ばれ方 <span class="opt">任意</span></label>
+      <input id="f-call" type="text" placeholder="例：社長／山田さん">
+    </div>
+
+    <h2>お支払い</h2>
+    <div class="row">
+      <p class="pay" id="pay-text"></p>
+    </div>
+
+    <div class="row">
+      <label class="inline"><input type="checkbox" id="f-agree"> 利用規約と個人情報の取り扱いに同意する <span class="req">必須</span></label>
+      <p class="hint">利用規約と個人情報の取り扱いは準備中です。</p>
+      <p class="err" id="err-agree"></p>
+    </div>
+  </form>
+
+  <div class="sum">
+    <button type="button" class="back" id="back1b">戻る</button>
+    <button type="button" class="next on" id="to3">次へ（確認）</button>
+  </div>
+  <p class="common" id="msg3"></p>
+  </section>
+
+  <section id="step3" hidden>
+  <p class="lead">入力した内容を確かめてください。</p>
+
+  <h2>プラン <button type="button" class="link fix" data-go="1">直す</button></h2>
+  <table class="conf"><tbody id="conf-plan"></tbody></table>
+
+  <h2>ご利用になる方 <button type="button" class="link fix" data-go="2">直す</button></h2>
+  <table class="conf"><tbody id="conf-acct"></tbody></table>
+
+  <h2>秘書の設定 <button type="button" class="link fix" data-go="2">直す</button></h2>
+  <table class="conf"><tbody id="conf-hisho"></tbody></table>
+
+  <h2>お支払い</h2>
+  <table class="conf"><tbody id="conf-pay"></tbody></table>
+
+  <div class="sum">
+    <button type="button" class="back" data-go="2">戻る</button>
+    <button type="button" class="next on" id="to4">この内容で申し込む</button>
+  </div>
+  <p class="common">下書きのため、「申し込む」を押してもお金はかからず、どこにも送られません。</p>
+  </section>
+
+  <section id="step4" hidden>
+  <p class="lead">お申し込みありがとうございます。</p>
+  <div class="done">
+    <p><b id="done-name"></b>さん、<b id="done-plan"></b>でのお申し込みを受け付けました（という画面の下書きです）。</p>
+    <p id="done-trial"></p>
+    <p><b id="done-mail"></b> に、はじめ方の案内を送ります（下書きのため実際には送りません）。</p>
+    <p>まずは秘書に「おはよう」と話しかけてみてください。</p>
+  </div>
+  <div class="sum">
+    <button type="button" class="back" data-go="1">最初から見直す</button>
+  </div>
+  </section>
+
+  <p class="draft">この画面は見本の下書きです。料金は試用の方の声を聞いて決めます。入力した内容はどこにも送られません。</p>
+</div>
+
+<script>
+// 値段と中身は料金表のまま（税込）。
+const PLANS = [
+  { id: "free", grp: "personal", nm: "フリー", tag: "まず試す", m: 0, y: null,
+    items: ["話しかける 月30回", "朝のまとめ 週1回", "カレンダー連携", "軽量AI（Haiku）"] },
+  { id: "premier", grp: "personal", nm: "プレミア", tag: "毎朝の段取りを任せる", m: 980,
+    items: ["話しかける 月200回", "朝のまとめ 毎日（読み上げ）", "カレンダー・TODO連携", "秘書に名前を付けられる"] },
+  { id: "pro", grp: "personal", nm: "プロ", tag: "夜に仕分け、朝は決めることだけ", m: 3300, rec: true,
+    items: ["話しかける 月500回", "夜の仕分け 毎晩（AIだけ／少し入力／社長のみ）", "メール・LINE・カレンダー・TODO連携", "秘書の人柄を育てる"] },
+  { id: "max", grp: "personal", nm: "マックス", tag: "個人事業主・社長の右腕", m: 11000,
+    items: ["話しかける 月1,500回", "上位AI（Opus）を使える", "毎月の決まった仕事の自動化 3つまで（請求書・日報など）", "月1回 30分のオンライン見直し"] },
+  { id: "team", grp: "team", nm: "チーム", tag: "小さな会社・お店に（法人向け）", m: 33000,
+    items: ["5アカウントまで（追加1人 3,300円/月）", "1人あたり 月500回", "アカウント同士の連携：伝言・共有TODO・社長への集約", "管理画面・請求書払い"] },
+  { id: "corp", grp: "team", nm: "法人", tag: "組織にAI社員を配属", m: 55000, from: true,
+    items: ["20アカウントまで 55,000円／50アカウントまで 110,000円", "部署をまたぐ連携・権限設定", "業務の自動化設計（毎月1つ追加）", "専任担当・優先対応・セキュリティ説明資料"] },
+];
+
+let term = "m";        // m=月額 y=年額
+let selected = "pro";  // 最初はおすすめを選んだ状態
+
+const yen = n => n.toLocaleString("ja-JP");
+
+function priceHTML(p) {
+  if (p.m === 0) return { main: '<b>0</b>円', sub: "ずっと無料" };
+  const tilde = p.from ? "〜" : "";
+  if (term === "m") {
+    return { main: `月額<b>${yen(p.m)}</b>円${tilde}`, sub: `年額なら ${yen(p.m * 10)}円${tilde}/年` };
+  }
+  return { main: `年額<b>${yen(p.m * 10)}</b>円${tilde}`, sub: `月あたり約${yen(Math.round(p.m * 10 / 12))}円（2か月分お得）` };
+}
+
+function card(p) {
+  const pr = priceHTML(p);
+  const sel = p.id === selected;
+  return `<div class="card${sel ? " sel" : ""}" data-id="${p.id}">
+    ${p.rec ? '<div class="rec">おすすめ</div>' : ""}
+    <div class="head"><div class="nm">${p.nm}</div><div class="tag">${p.tag}</div></div>
+    <div class="body">
+      <div class="pr">${pr.main}</div>
+      <div class="sub">${pr.sub}</div>
+      <button type="button" class="pick">${sel ? "✓ 選択済み" : "選択する"}</button>
+      <ul>${p.items.map(t => `<li>${t}</li>`).join("")}</ul>
+    </div>
+  </div>`;
+}
+
+function render() {
+  document.getElementById("cards-personal").innerHTML = PLANS.filter(p => p.grp === "personal").map(card).join("");
+  document.getElementById("cards-team").innerHTML = PLANS.filter(p => p.grp === "team").map(card).join("");
+  const p = PLANS.find(x => x.id === selected);
+  const pr = priceHTML(p);
+  document.getElementById("sum-name").textContent = p.nm;
+  document.getElementById("sum-price").innerHTML = pr.main.replace(/<\/?b>/g, "");
+  document.querySelectorAll(".term button").forEach(b => b.classList.toggle("on", b.dataset.term === term));
+}
+
+function goStep(n) {
+  [1, 2, 3, 4].forEach(i => { document.getElementById("step" + i).hidden = n !== i; });
+  document.querySelectorAll(".steps li").forEach((li, i) => li.classList.toggle("now", i <= n - 1));
+  if (n === 2) fillStep2();
+  if (n === 3) fillStep3();
+  if (n === 4) fillStep4();
+  window.scrollTo(0, 0);
+}
+
+const val = id => document.getElementById(id).value.trim();
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function rows(list) {
+  return list.map(([k, v]) => v
+    ? `<tr><th>${k}</th><td>${esc(v)}</td></tr>`
+    : `<tr><th>${k}</th><td class="none">（入力なし）</td></tr>`).join("");
+}
+
+function fillStep3() {
+  const p = PLANS.find(x => x.id === selected);
+  const pr = priceHTML(p);
+  document.getElementById("conf-plan").innerHTML = rows([
+    ["プラン", p.nm + "（" + p.tag + "）"],
+    ["料金（税込）", pr.main.replace(/<\/?b>/g, "")],
+    ["支払いの単位", p.m === 0 ? "無料" : term === "m" ? "月額" : "年額（2か月分お得）"],
+  ]);
+  const acct = [];
+  if (p.grp === "team") acct.push(["会社名・屋号", val("f-org")]);
+  acct.push(["お名前", val("f-name")], ["ふりがな", val("f-kana")], ["メールアドレス", val("f-mail")],
+    ["パスワード", "●".repeat(val("f-pass").length)], ["電話番号", val("f-tel")]);
+  document.getElementById("conf-acct").innerHTML = rows(acct);
+  document.getElementById("conf-hisho").innerHTML = rows([
+    ["秘書の名前", p.id === "free" ? "秘書（フリーは名前を付けられません）" : val("f-hisho")],
+    ["あなたの呼ばれ方", val("f-call")],
+  ]);
+  const trial = p.m === 0 ? "なし（ずっと無料）" : "1週間無料。そのあと" + (term === "m" ? "毎月" : "毎年") + "請求";
+  document.getElementById("conf-pay").innerHTML = rows([
+    ["お支払い方法", p.m === 0 ? "お支払い不要" : p.grp === "team" ? "請求書払い／クレジットカード（未接続）" : "クレジットカード（未接続）"],
+    ["無料期間", trial],
+    ["初期費用", "0円"],
+  ]);
+}
+
+function fillStep4() {
+  const p = PLANS.find(x => x.id === selected);
+  document.getElementById("done-name").textContent = val("f-name");
+  document.getElementById("done-plan").textContent = p.nm + "プラン";
+  document.getElementById("done-mail").textContent = val("f-mail");
+  document.getElementById("done-trial").textContent = p.m === 0
+    ? "フリーはずっと無料です。上のプランにはいつでも変えられます。"
+    : "今日から1週間は無料です。無料期間中に解約すれば、お金はかかりません。";
+}
+
+function fillStep2() {
+  const p = PLANS.find(x => x.id === selected);
+  document.getElementById("c-name").textContent = p.nm;
+  document.getElementById("c-price").textContent = priceHTML(p).main.replace(/<\/?b>/g, "");
+  document.getElementById("row-org").hidden = p.grp !== "team";
+  const hisho = document.getElementById("f-hisho");
+  hisho.disabled = p.id === "free";
+  hisho.placeholder = p.id === "free" ? "フリーは「秘書」のまま（プレミアから名前を付けられます）" : "例：アキ（あとで変えられます）";
+  document.getElementById("hisho-hint").textContent = p.id === "free" ? "" : "名前を付けると、話しかけるときにその名前で呼べます。";
+  document.getElementById("pay-text").textContent =
+    p.id === "free" ? "フリーはお支払い不要です。カードの登録もいりません。"
+    : p.grp === "team" ? "請求書払い、またはクレジットカード（次の確認画面で選ぶ予定）。1週間の無料期間のあとに請求します。※下書きのため決済はつながっていません。"
+    : "クレジットカード（次の確認画面で入力する予定）。1週間の無料期間のあとに請求します。※下書きのため決済はつながっていません。";
+  document.getElementById("msg3").textContent = "";
+}
+
+function check() {
+  const p = PLANS.find(x => x.id === selected);
+  const rules = [
+    ["f-org", v => p.grp === "team" && !v ? "会社名・屋号を入れてください" : ""],
+    ["f-name", v => !v ? "お名前を入れてください" : ""],
+    ["f-kana", v => !v ? "ふりがなを入れてください" : /^[ぁ-んー\s　]+$/.test(v) ? "" : "ひらがなで入れてください"],
+    ["f-mail", v => !v ? "メールアドレスを入れてください" : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "メールアドレスの形を確かめてください"],
+    ["f-pass", v => v.length < 8 ? "8文字以上にしてください" : /[A-Za-z]/.test(v) && /\d/.test(v) ? "" : "英字と数字をまぜてください"],
+    ["f-tel", v => !v || /^[0-9\-０-９－]{10,13}$/.test(v) ? "" : "電話番号の形を確かめてください"],
+  ];
+  let ok = true, first = null;
+  for (const [id, fn] of rules) {
+    const el = document.getElementById(id);
+    const msg = fn(el.value.trim());
+    el.classList.toggle("bad", !!msg);
+    el.closest("div").querySelector(".err").textContent = msg;
+    if (msg) { ok = false; first = first || el; }
+  }
+  const agree = document.getElementById("f-agree").checked;
+  document.getElementById("err-agree").textContent = agree ? "" : "同意にチェックを入れてください";
+  if (!agree) ok = false;
+  if (first) first.focus();
+  return ok;
+}
+
+document.addEventListener("click", e => {
+  if (e.target.id === "to2") { goStep(2); return; }
+  if (e.target.id === "back1" || e.target.id === "back1b") { goStep(1); return; }
+  if (e.target.id === "to3") { if (check()) goStep(3); return; }
+  if (e.target.id === "to4") { goStep(4); return; }
+  if (e.target.dataset && e.target.dataset.go) { goStep(Number(e.target.dataset.go)); return; }
+  if (e.target.id === "f-show") { document.getElementById("f-pass").type = e.target.checked ? "text" : "password"; return; }
+  const c = e.target.closest(".card");
+  if (c) { selected = c.dataset.id; render(); return; }
+  const t = e.target.closest(".term button");
+  if (t) { term = t.dataset.term; render(); }
+});
+
+render();
+</script>
+</body>
+</html>
