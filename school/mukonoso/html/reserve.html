@@ -1386,11 +1386,26 @@
     
     <script>
         // 3Dプリンター体験モード（年賀状のQR: reserve.html?from=nenga3d）
-        // 通常はカレンダーの「体験可能枠」だけを表示。3Dモードは「3D体験枠」だけを表示する。
-        // 枠の数＝受ける組数。予約が決まったら、その予定の名前を「3D体験 予約済」に変えると埋まる。
+        // 通常も3Dモードも、カレンダーの「体験可能枠」がある時間だけ「〇」になる。
+        // 3Dモードはさらに、下の SLOTS_3D の日と時間だけに絞る（カレンダーの枠と両方そろった時間が「〇」）。
+        // 申込が入っても枠は自動では埋まらない。予約が決まったら、カレンダーの「体験可能枠」からその時間を外す。
         const PAGE_PARAMS = new URLSearchParams(location.search);
         const MODE_3D = (PAGE_PARAMS.get('from') || '') === 'nenga3d';
-        const SLOT_KEYWORD = MODE_3D ? '3D体験枠' : '体験可能枠';
+        const SLOT_KEYWORD = '体験可能枠';
+        const TUE_3D = ['17:00', '18:00', '19:00'];          // 火曜 17〜20時
+        const WED_3D = ['16:00', '17:00', '18:00', '19:00']; // 水曜 16〜20時
+        const SLOTS_3D = {
+            '2027-01-12': TUE_3D,
+            '2027-01-13': WED_3D,
+            '2027-01-19': TUE_3D,
+            '2027-01-20': WED_3D,
+            '2027-01-26': TUE_3D,
+            '2027-01-27': WED_3D
+        };
+        let calendarLoaded = false; // カレンダーを読み終えるまで、3Dモードは「〇」を出さない
+        function isOutside3D(dateStr, time) {
+            return MODE_3D && (!calendarLoaded || !(SLOTS_3D[dateStr] || []).includes(time));
+        }
         const SUBJECT_PREFIX = MODE_3D ? '【3Dプリンター体験】' : '';
         if (MODE_3D) {
             document.title = '3Dプリンター体験の予約 | iTeen 武庫之荘校';
@@ -1756,6 +1771,7 @@
                 console.log('体験可能枠の時間帯:', availableSlots);
                 
                 // カレンダーを再生成して反映
+                calendarLoaded = true;
                 generateCalendar();
                 console.log('✅ カレンダーを更新しました');
             } catch (error) {
@@ -1878,8 +1894,8 @@
                     const isPastDate = isPast(dateStr);
                     const isBeyondTwoMonthsDate = isBeyondTwoMonths(dateStr);
                     const unavailableForDate = unavailableTimes[dateStr] || [];
-                    const isUnavailable = unavailableForDate.includes(slot.start);
-                    
+                    const isUnavailable = unavailableForDate.includes(slot.start) || isOutside3D(dateStr, slot.start);
+
                     if (isPastDate || isBeyondTwoMonthsDate) {
                         cell.classList.add('past');
                     } else if (isUnavailable) {
@@ -2434,7 +2450,8 @@
                 child_name: childName,
                 phone: phoneNumber,
                 email: emailAddress || '未入力',
-                message: messageText || 'なし',
+                // 受ける側のGASは件名と本文を作り直すので、3D体験の印は message にも入れて届ける
+                message: SUBJECT_PREFIX + (messageText || 'なし'),
                 body: `${SUBJECT_PREFIX}無料体験予約のお申し込みがありました。
 
 お子様のお名前: ${childName}
