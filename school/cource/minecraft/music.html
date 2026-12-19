@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script src="/ga4-tracking.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイクラで自分の曲を流す方法（統合版・Realms） | iTeen武庫之荘校</title>
+  <meta name="description" content="統合版マインクラフトで、自分の曲（ogg）を流す手順。リソースパックの作り方、コマンドでの鳴らし方、Realmsへの入れ方、鳴らないときの直し方を順番にまとめています。">
+  <link rel="canonical" href="https://www.pentech.info/school/cource/minecraft/music.html">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --line: #cbd2d9;
+      --accent: #2f6f3e;
+      --panel: #f3f6f4;
+      --warn-bg: #fff4e5;
+      --warn-line: #e0a040;
+      --code-bg: #1f2933;
+      --code-text: #f5f7fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 17px;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 32px 16px;
+      text-align: center;
+    }
+    header h1 { font-size: 1.7rem; font-weight: 900; }
+    header p { font-size: 0.95rem; opacity: 0.9; margin-top: 4px; }
+    nav {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      font-size: 0.9rem;
+    }
+    nav a { color: var(--accent); }
+    main { max-width: 820px; margin: 0 auto; padding: 24px 16px 80px; }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+      margin: 48px 0 16px;
+    }
+    h2:first-child { margin-top: 8px; }
+    h3 { font-size: 1.1rem; font-weight: 700; margin: 28px 0 8px; }
+    p { margin-bottom: 12px; }
+    ol, ul { margin: 0 0 12px 1.4em; }
+    li { margin-bottom: 6px; }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      margin: 8px 0 14px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Menlo', monospace;
+      font-size: 1rem;
+    }
+    code {
+      font-family: 'Consolas', 'Menlo', monospace;
+      background: var(--panel);
+      padding: 1px 5px;
+    }
+    pre code { background: none; padding: 0; display: block; user-select: all; }
+    pre.tree code { user-select: auto; }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    .warn {
+      background: var(--bg);
+      border: 2px solid var(--warn-line);
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    .label { font-weight: 700; display: block; margin-bottom: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--panel); }
+    footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    main a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>マイクラで自分の曲を流そう</h1>
+    <p>統合版マインクラフト（Windows）用の手順</p>
+  </header>
+  <nav>
+    <a href="index.html">マイクラ教科書</a>
+    <a href="#prepare">1. 曲を用意する</a>
+    <a href="#pack">2. パックを作る</a>
+    <a href="#play">3. 鳴らしてみる</a>
+    <a href="#realms">4. Realmsに入れる</a>
+    <a href="#trouble">鳴らないとき</a>
+  </nav>
+
+  <main>
+    <h2 id="prepare">1. 曲を用意する</h2>
+    <p>マイクラに曲を入れるには、曲のファイルを<strong>ogg（オッグ）</strong>という形式にします。</p>
+    <ol>
+      <li>無料の音声ソフト <a href="https://www.audacityteam.org/" target="_blank" rel="noopener noreferrer">Audacity</a> で曲を開く</li>
+      <li>「ファイル」から書き出しをえらび、形式を「Ogg Vorbis」にする</li>
+      <li>名前を <code>my_bgm.ogg</code> にして保存する</li>
+    </ol>
+    <div class="warn">
+      <span class="label">気をつけよう</span>
+      <ul>
+        <li>mp3の名前を「.ogg」に書きかえるだけでは鳴りません。かならずソフトで書き出しましょう。</li>
+        <li>使う曲は、自分で作った曲か、使ってよいと書かれている曲にしましょう。大会に出すときは、大会のルールも見ておきます。</li>
+      </ul>
+    </div>
+
+    <h2 id="pack">2. パックを作る</h2>
+    <p>曲をマイクラに読みこませるための「リソースパック」を作ります。できあがりは、この形です。</p>
+    <pre class="tree"><code>my_music
+├ manifest.json
+└ sounds
+   ├ sound_definitions.json
+   └ custom
+      └ my_bgm.ogg</code></pre>
+
+    <h3>① フォルダを作って、曲を入れる</h3>
+    <ol>
+      <li>デスクトップに <code>my_music</code> フォルダを作る</li>
+      <li>その中に <code>sounds</code> フォルダ、さらにその中に <code>custom</code> フォルダを作る</li>
+      <li><code>custom</code> の中に <code>my_bgm.ogg</code> を入れる</li>
+    </ol>
+
+    <h3>② manifest.json を作る</h3>
+    <p>メモ帳を開いて、下の文字をぜんぶ貼りつけます。<code>my_music</code> フォルダの中に、<code>manifest.json</code> という名前で保存します。</p>
+    <p>黒いわくの中を1回クリックすると、ぜんぶ選べます。<code>Ctrl</code>＋<code>C</code> でコピーしましょう。</p>
+    <pre><code id="manifest">{
+  "format_version": 2,
+  "header": {
+    "name": "my_music",
+    "description": "Music pack",
+    "uuid": "UUID-1",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 20, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "UUID-2",
+      "version": [1, 0, 0]
+    }
+  ]
+}</code></pre>
+    <p><code>uuid</code> は、パックを見分けるための番号です。このページを開くたびに、新しい番号が自動で入ります。</p>
+    <noscript><p><strong>JavaScriptがオフになっているため、番号が入っていません。オンにして開き直してください。</strong></p></noscript>
+
+    <h3>③ sound_definitions.json を作る</h3>
+    <p>同じように、下の文字を貼りつけます。今度は <code>sounds</code> フォルダの中に、<code>sound_definitions.json</code> という名前で保存します。</p>
+    <pre><code id="definitions">{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "custom.my_bgm": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/custom/my_bgm",
+          "stream": true
+        }
+      ]
+    }
+  }
+}</code></pre>
+    <div class="warn">
+      <span class="label">保存するときの注意</span>
+      メモ帳で保存するときは、「ファイルの種類」を「すべてのファイル」にします。そのままだと <code>manifest.json.txt</code> になってしまい、読みこめません。
+    </div>
+
+    <h3>④ 1つのファイルにまとめる</h3>
+    <ol>
+      <li><code>my_music</code> フォルダを<strong>開いて</strong>、中の <code>manifest.json</code> と <code>sounds</code> の2つを選ぶ</li>
+      <li>右クリックして、ZIPファイルに圧縮する</li>
+      <li>できたファイルの名前を <code>my_music.mcpack</code> に変える（最後の <code>.zip</code> を <code>.mcpack</code> にする）</li>
+    </ol>
+    <p><code>.zip</code> が見えないときは、エクスプローラーの「表示」で「ファイル名拡張子」をオンにします。</p>
+
+    <h2 id="play">3. 鳴らしてみる</h2>
+    <ol>
+      <li>マイクラを閉じる</li>
+      <li><code>my_music.mcpack</code> をダブルクリックする。マイクラが開いて、読みこみが始まる</li>
+      <li>「遊ぶ」から、使うワールドの右の<strong>えんぴつマーク</strong>を押す</li>
+      <li>「<strong>リソースパック</strong>」の「利用可能」から、<code>my_music</code> を有効にする</li>
+      <li>同じ画面の「<strong>チート</strong>」をオンにする</li>
+      <li>ワールドに入り、キーボードの <code>T</code> を押してチャット欄を開く</li>
+      <li>下の1行を打って <code>Enter</code> を押す</li>
+    </ol>
+    <pre><code>/playsound custom.my_bgm @a</code></pre>
+    <p>曲が鳴れば成功です。止めるときは、これを打ちます。</p>
+    <pre><code>/stopsound @a</code></pre>
+    <div class="box">
+      <span class="label">ボタンで鳴らすには</span>
+      コマンドブロックに <code>/playsound custom.my_bgm @a</code> を入れて、「インパルス」「レッドストーンが必要」にし、横にボタンをつけます。曲は1回鳴ると終わります。「反復」にすると、曲が何重にも重なってしまうので使いません。
+    </div>
+
+    <h2 id="realms">4. Realmsに入れる</h2>
+    <p>Realms（レルムズ）は、友達といっしょに入れるオンラインのワールドです。<strong>先に「3. 鳴らしてみる」で、鳴ることをたしかめてから</strong>進みましょう。</p>
+    <div class="warn">
+      <span class="label">いちばん大事な注意</span>
+      ワールドを置きかえると、<strong>Realmsに今あるワールドは消えます</strong>。残したいときは、先にダウンロードしてバックアップをとりましょう。Realmsの持ち主にも、かならず聞いてから進めます。
+    </div>
+    <ol>
+      <li>「遊ぶ」から、Realmsの右の<strong>えんぴつマーク</strong>を押す</li>
+      <li>「<strong>ワールドの置き換え</strong>」で、曲を入れたワールドを選ぶ</li>
+      <li>終わったら「<strong>リソースパック</strong>」を開き、<code>my_music</code> が有効になっているか見る</li>
+      <li>「<strong>参加時にリソースパックを必須にする</strong>」をオンにする。友達にも曲がとどく</li>
+      <li>Realmsに入って、「3」と同じコマンドで鳴らす</li>
+    </ol>
+    <p>ボタンの名前や場所は、マイクラのバージョンによって少しちがうことがあります。</p>
+
+    <h2 id="trouble">鳴らないとき</h2>
+    <p>上から順番に、たしかめてみましょう。</p>
+    <table>
+      <tr><th>たしかめること</th><th>直し方</th></tr>
+      <tr><td>パックを入れたばかり</td><td>マイクラを完全に閉じて、開き直す</td></tr>
+      <tr><td>パックが読みこめない</td><td>ZIPを開いてすぐの場所に <code>manifest.json</code> があるか見る。<code>my_music</code> フォルダごと圧縮していたら、④をやり直す</td></tr>
+      <tr><td>コマンドの名前</td><td><code>custom.my_bgm</code> のつづりを見る。1文字ちがっても鳴らない</td></tr>
+      <tr><td>ファイルの名前</td><td><code>my_bgm.ogg</code> は、半角の小文字・数字・<code>_</code> だけにする</td></tr>
+      <tr><td>音量</td><td>マイクラの設定の「オーディオ」と、パソコンの音量を見る</td></tr>
+      <tr><td>パックを作り直した</td><td><code>manifest.json</code> の <code>version</code> を2か所とも <code>[1, 0, 1]</code> のように上げてから、まとめ直す</td></tr>
+    </table>
+
+    <h2>参考にしたページ</h2>
+    <p>2026年12月19日に確認しました。</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/addcustomsounds" target="_blank" rel="noopener noreferrer">Microsoft公式：音の追加のしかた（英語）</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/playsound" target="_blank" rel="noopener noreferrer">Microsoft公式：playsoundコマンド（英語）</a></li>
+      <li><a href="https://wiki.bedrock.dev/concepts/sounds" target="_blank" rel="noopener noreferrer">Bedrock Wiki：音の設定（英語・非公式）</a></li>
+      <li><a href="https://www.craftmc.net/guides/how-to-add-addons-to-minecraft-realms" target="_blank" rel="noopener noreferrer">CraftMC：Realmsへの入れ方（英語・非公式）</a></li>
+    </ul>
+  </main>
+
+  <footer>iTeen武庫之荘校（PenTech）<br>このページはMinecraft公式のものではなく、MojangやMicrosoftとは関係ありません。</footer>
+  <script>
+    // パックごとに違う番号が要るので、開くたびに新しいUUIDを入れる
+    (function () {
+      var el = document.getElementById('manifest');
+      ['UUID-1', 'UUID-2'].forEach(function (key) {
+        el.textContent = el.textContent.replace(key, crypto.randomUUID());
+      });
+    })();
+  </script>
+</body>
+</html>
