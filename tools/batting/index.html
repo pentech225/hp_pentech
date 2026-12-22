@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="/ga4-tracking.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>前のめりチェック</title>
+<meta name="description" content="スマホのカメラでバッティングを横から映し、頭がピッチャー側に出て前のめりになるとブザー音で知らせる練習アプリ。いい時と悪い時の形を写真と数値でくらべられます。">
+<link rel="canonical" href="https://www.pentech.info/tools/batting/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#111311);--ink:light-dark(#151515,#f2f2ee);--card:light-dark(#fff,#1c1f1c);--line:light-dark(#d9d4c8,#333833);--ok:#16a34a;--ng:#e11d2e;--warn:#f59e0b;--brand:#9a3412}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:760px;margin:0 auto;padding:12px 14px 28px}
+h1{font-size:clamp(26px,7vw,38px);line-height:1.05;margin:6px 0 4px;font-weight:800}
+p{margin:6px 0}
+.sub{opacity:.75;font-size:14px}
+#stage{position:relative;width:100%;aspect-ratio:3/4;max-height:72vh;background:#000;border-radius:0;overflow:hidden;margin:10px 0}
+#stage video{display:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#banner{position:absolute;left:0;right:0;top:0;padding:12px 14px;font-weight:800;font-size:clamp(24px,7vw,40px);line-height:1.1;color:#fff;text-align:center;background:rgba(0,0,0,.55);transition:background .15s}
+#banner.ok{background:rgba(22,163,74,.88)}
+#banner.ng{background:rgba(225,29,46,.95)}
+#banner.warn{background:rgba(245,158,11,.92);color:#111}
+#nums{position:absolute;left:10px;bottom:10px;color:#fff;font-size:14px;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:0}
+#flash{position:absolute;inset:0;border:14px solid var(--ng);opacity:0;pointer-events:none;transition:opacity .1s}
+#flash.on{opacity:1}
+#cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px;background:radial-gradient(circle at 50% 40%,#3a2a1a,#000)}
+#cover svg{width:min(52%,220px);height:auto}
+button{font:inherit;font-weight:800;min-height:48px;padding:8px 16px;border-radius:0;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button.main{background:var(--brand);border-color:var(--brand);color:#fff;font-size:20px;padding:10px 28px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row>span{font-weight:800;min-width:7em}
+fieldset{border:2px solid var(--line);border-radius:0;padding:8px 14px 12px;margin:12px 0;background:var(--card)}
+legend{font-weight:800;padding:0 6px}
+label.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:8px 0}
+label.sl input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--brand)}
+label.sl b{font-size:18px}
+#err{color:var(--ng);font-weight:800}
+ol{padding-left:1.3em;margin:6px 0}
+li{margin:4px 0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+figure{margin:0}
+figcaption{font-weight:800;color:#fff;padding:4px 10px;border-radius:0}
+.okc{background:var(--ok)}.ngc{background:var(--ng)}
+.ph{aspect-ratio:3/4;background:#000;color:#aaa;display:grid;place-items:center;font-size:14px;border-radius:0;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.val{font-size:14px;margin-top:4px}
+.bar{margin:10px 0 2px;font-size:14px;font-weight:800}
+.track{position:relative;height:26px;background:var(--line);border-radius:0;margin:3px 0}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:0}
+.track s{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.track span{position:absolute;right:8px;top:2px;font-size:13px;font-weight:800}
+#diff{font-weight:800;font-size:18px}
+#count{position:absolute;inset:0;display:grid;place-items:center;font-size:min(40vw,200px);font-weight:800;color:#fff;text-shadow:0 0 20px #000;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>前のめりチェック</h1>
+  <p class="sub">横からスマホで全身を映して素振り。頭がピッチャー側に出たら「ブブー」と鳴ります。頭が残っていれば音は鳴りません。</p>
+
+  <div id="stage">
+    <video id="vid" playsinline muted autoplay></video>
+    <canvas id="cv"></canvas>
+    <div id="banner" hidden>準備中…</div>
+    <div id="nums" hidden></div>
+    <div id="flash"></div>
+    <div id="count" hidden></div>
+    <div id="cover">
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="70" fill="#fff"/>
+          <path d="M52 52c22 26 22 70 0 96M148 52c-22 26-22 70 0 96" fill="none" stroke="#d6262f" stroke-width="5" stroke-dasharray="7 6"/>
+        </svg>
+        <p style="font-size:18px;font-weight:800;margin:10px 0">カメラを使ってチェックします</p>
+        <button class="main" id="start">スタート</button>
+        <p id="err" role="alert"></p>
+        <p id="load" class="sub" style="color:#ddd"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <span>ピッチャー</span>
+    <button id="dirL" aria-pressed="false">← 画面の左</button>
+    <button id="dirR" aria-pressed="true">画面の右 →</button>
+  </div>
+  <div class="row">
+    <span>音</span>
+    <button id="mute" aria-pressed="false">音を消す</button>
+    <button id="test">音のテスト</button>
+    <button id="flip">カメラ切りかえ</button>
+  </div>
+
+  <fieldset id="cmp">
+    <legend>いい時と悪い時をくらべる</legend>
+    <p class="sub">前のめりになると、頭がいちばん前に出た瞬間が「悪い時」に自動で入ります。ボタンを押すと3秒後の形を登録できます。</p>
+    <div class="pair">
+      <figure><figcaption class="okc">いい時</figcaption><div class="ph" id="okImg">まだありません</div><div id="okTxt" class="val"></div></figure>
+      <figure><figcaption class="ngc">悪い時</figcaption><div class="ph" id="ngImg">まだありません</div><div id="ngTxt" class="val"></div></figure>
+    </div>
+    <div id="bars"></div>
+    <p id="diff"></p>
+    <div class="row">
+      <button id="snapOk">いい形を登録（3秒後）</button>
+      <button id="snapNg">悪い形を登録（3秒後）</button>
+      <button id="clr">消す</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>判定のきびしさ</legend>
+    <label class="sl">頭の位置の上限（後ろ足 0% 〜 前足 100%）<b id="hv">70%</b>
+      <input type="range" id="head" min="50" max="100" step="1" value="70"></label>
+    <label class="sl">体のかたむきの上限（ピッチャー側へ）<b id="lv">15度</b>
+      <input type="range" id="lean" min="5" max="40" step="1" value="15"></label>
+    <p class="sub">数字を小さくするほどきびしくなります。</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>使い方</legend>
+    <ol>
+      <li>スマホを横（お腹側）に置き、頭から足まで全身が入るようにする。</li>
+      <li>ピッチャーが画面の右か左かを選ぶ。</li>
+      <li>スタートを押してカメラを許可し、構えて素振りする。</li>
+      <li>画面が赤くなって「ブブー」と鳴ったら前のめり。緑なら頭が残っていてOK。</li>
+    </ol>
+    <p class="sub">カメラの映像はスマホの中だけで処理され、どこにも送られません。</p>
+  </fieldset>
+</main>
+
+<script type="module">
+{
+const $ = id => document.getElementById(id);
+const vid = $('vid'), cv = $('cv'), ctx = cv.getContext('2d');
+const banner = $('banner'), nums = $('nums'), flash = $('flash');
+const store = {get(k,d){try{const v=localStorage.getItem('lean.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('lean.'+k,JSON.stringify(v))}catch{}}};
+
+let dir = store.get('dir', 1);          // ピッチャーが画面右なら +1、左なら -1
+let muted = false, facing = 'environment', stream = null, landmarker = null, audio = null;
+let headLimit = store.get('head', 70), leanLimit = store.get('lean', 15);
+const headHist = [], leanHist = [], SMOOTH = 3;
+let ngFrames = 0, lastBeep = 0, lastVT = -1;
+
+const NOSE=0,LEAR=7,REAR=8,LSH=11,RSH=12,LHIP=23,RHIP=24,LANK=27,RANK=28;
+const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+
+// ---------- 設定のボタン ----------
+function setDir(d){dir=d;store.set('dir',d);$('dirL').setAttribute('aria-pressed',d<0);$('dirR').setAttribute('aria-pressed',d>0)}
+$('dirL').onclick=()=>setDir(-1);$('dirR').onclick=()=>setDir(1);setDir(dir);
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);$('mute').textContent=muted?'音を出す':'音を消す'};
+$('head').value=headLimit;$('lean').value=leanLimit;
+function showLimits(){$('hv').textContent=headLimit+'%';$('lv').textContent=leanLimit+'度'}
+$('head').oninput=e=>{headLimit=+e.target.value;store.set('head',headLimit);showLimits()};
+$('lean').oninput=e=>{leanLimit=+e.target.value;store.set('lean',leanLimit);showLimits()};
+showLimits();
+
+// ---------- 音（だれでもわかる「ブブー」） ----------
+function initAudio(){
+  if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}
+  audio?.resume?.().catch(()=>{});
+}
+function buzzer(){
+  if(muted||!audio)return;
+  const t=audio.currentTime, g=audio.createGain();
+  g.connect(audio.destination);
+  // ブッ・ブー（2回）
+  [[0,.18],[.24,.5]].forEach(([s,len])=>{
+    [140,147].forEach(f=>{
+      const o=audio.createOscillator();o.type='sawtooth';o.frequency.value=f;
+      const og=audio.createGain();og.gain.setValueAtTime(0,t+s);og.gain.linearRampToValueAtTime(.45,t+s+.01);
+      og.gain.setValueAtTime(.45,t+s+len-.03);og.gain.linearRampToValueAtTime(0,t+s+len);
+      o.connect(og).connect(g);o.start(t+s);o.stop(t+s+len+.02);
+    });
+  });
+  try{navigator.vibrate?.([180,60,400])}catch{}
+}
+$('test').onclick=()=>{initAudio();const m=muted;muted=false;buzzer();muted=m};
+
+// ---------- カメラ ----------
+async function openCamera(){
+  stream?.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:facing,width:{ideal:720},height:{ideal:960}}});
+  vid.srcObject=stream;await vid.play();
+}
+$('flip').onclick=async()=>{
+  if(!stream)return;
+  facing=facing==='environment'?'user':'environment';
+  try{await openCamera()}catch(e){facing=facing==='environment'?'user':'environment';try{await openCamera()}catch{}}
+};
+
+async function loadModel(){
+  $('load').textContent='骨格を見つける仕組みを読みこみ中…（はじめは少し時間がかかります）';
+  const [{FilesetResolver,PoseLandmarker},{default:b64}]=await Promise.all([import('./mp/vision_bundle.mjs'),import('./mp/pose_model.js')]);
+  const bin=atob(b64),model=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)model[i]=bin.charCodeAt(i);
+  const base=new URL('./mp/wasm',location.href).href;
+  const fs=await FilesetResolver.forVisionTasks(base);
+  const opts=d=>({baseOptions:{modelAssetBuffer:model,delegate:d},runningMode:'VIDEO',numPoses:1});
+  try{landmarker=await PoseLandmarker.createFromOptions(fs,opts('GPU'))}
+  catch{landmarker=await PoseLandmarker.createFromOptions(fs,opts('CPU'))}
+  $('load').textContent='';
+}
+
+$('start').onclick=async()=>{
+  initAudio();
+  $('err').textContent='';$('start').disabled=true;
+  try{
+    if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(new Error(),{name:'NotAllowedError'});
+    const cam=openCamera();
+    await Promise.all([cam,landmarker?null:loadModel()]);
+    $('cover').hidden=true;banner.hidden=false;
+    try{await navigator.wakeLock?.request('screen')}catch{}
+    requestAnimationFrame(loop);
+  }catch(e){
+    $('start').disabled=false;$('load').textContent='';
+    $('err').textContent = e.name==='NotAllowedError' ? 'カメラが使えません。ブラウザの設定でカメラを許可してください。'
+      : e.name==='NotFoundError' ? 'カメラが見つかりません。' : '読みこみに失敗しました。もう一度スタートを押してください。';
+  }
+};
+
+// ---------- いい時と悪い時をくらべる ----------
+const shots={ok:store.get('shotOk',null),ng:null};   // {img, head, lean}
+let cur=null, pending=null, peak=-1e9;
+function grab(){return cur&&{img:cv.toDataURL('image/jpeg',.7),head:cur.head,lean:cur.lean}}
+function setShot(kind,s){
+  if(!s)return;shots[kind]=s;
+  if(kind==='ok')store.set('shotOk',s);
+  renderCmp();
+}
+function renderCmp(){
+  for(const k of['ok','ng']){
+    const s=shots[k],ph=$(k+'Img'),tx=$(k+'Txt');
+    ph.replaceChildren();
+    if(s){const im=new Image();im.src=s.img;im.alt=k==='ok'?'いい時の形':'悪い時の形';ph.append(im);
+      tx.textContent=`頭 ${s.head.toFixed(0)}%／かたむき ${s.lean.toFixed(0)}度`}
+    else{ph.textContent='まだありません';tx.textContent=''}
+  }
+  const rows=[['頭の位置','head',headLimit,120,'%'],['体のかたむき','lean',leanLimit,45,'度']];
+  $('bars').innerHTML=rows.map(([name,key,lim,max,u])=>{
+    const tr=(k,c)=>{const s=shots[k];if(!s)return'';const w=Math.max(0,Math.min(100,s[key]/max*100));
+      return `<div class="track"><i style="width:${w}%;background:${c}"></i><s style="left:${lim/max*100}%"></s><span>${k==='ok'?'いい時':'悪い時'} ${s[key].toFixed(0)}${u}</span></div>`};
+    return (shots.ok||shots.ng)?`<div class="bar">${name}（黒い線が上限 ${lim}${u}）</div>${tr('ok','var(--ok)')}${tr('ng','var(--ng)')}`:'';
+  }).join('');
+  const d=shots.ok&&shots.ng?shots.ng.head-shots.ok.head:null;
+  $('diff').textContent=d==null?'':d>0?`悪い時は、いい時より頭が ${d.toFixed(0)}% ピッチャー側に出ています。`:'悪い時のほうが頭が後ろにあります。';
+}
+function countdown(kind){
+  if(!stream){$('diff').textContent='先にスタートを押してカメラを始めてください。';return}
+  let n=3;const c=$('count');c.hidden=false;c.textContent=n;
+  $('stage').scrollIntoView({behavior:'smooth',block:'center'});
+  const t=setInterval(()=>{n--;if(n>0){c.textContent=n;return}
+    clearInterval(t);c.hidden=true;pending=kind},1000);
+}
+$('snapOk').onclick=()=>countdown('ok');
+$('snapNg').onclick=()=>countdown('ng');
+$('clr').onclick=()=>{shots.ok=shots.ng=null;store.set('shotOk',null);renderCmp()};
+$('head').addEventListener('input',renderCmp);$('lean').addEventListener('input',renderCmp);
+renderCmp();
+
+// ---------- 判定 ----------
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function push(a,v){a.push(v);if(a.length>SMOOTH)a.shift()}
+
+function setBanner(cls,text){banner.className=cls;banner.textContent=text}
+
+function loop(){
+  requestAnimationFrame(loop);
+  if(vid.readyState<2||vid.currentTime===lastVT)return;
+  lastVT=vid.currentTime;
+  const W=vid.videoWidth,H=vid.videoHeight;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const mirror=facing==='user';
+  ctx.save();
+  if(mirror){ctx.translate(W,0);ctx.scale(-1,1)}
+  ctx.drawImage(vid,0,0,W,H);
+  ctx.restore();
+
+  let res;
+  try{res=landmarker.detectForVideo(vid,performance.now())}catch{return}
+  const lm=res.landmarks?.[0];
+  if(!lm){setBanner('','体が見つかりません');nums.hidden=true;ngFrames=0;flash.classList.remove('on');return}
+
+  // 画面に見えている向きの座標にする
+  const P=lm.map(p=>({x:(mirror?1-p.x:p.x)*W,y:p.y*H,v:p.visibility??1}));
+  const lw=Math.max(3,W/180);
+  ctx.lineWidth=lw;ctx.strokeStyle='rgba(255,255,255,.85)';
+  for(const[a,b]of BONES){ctx.beginPath();ctx.moveTo(P[a].x,P[a].y);ctx.lineTo(P[b].x,P[b].y);ctx.stroke()}
+
+  if(P[LANK].v<.4||P[RANK].v<.4||P[NOSE].v<.4){
+    setBanner('','頭から足まで全身を映してください');nums.hidden=true;ngFrames=0;flash.classList.remove('on');return;
+  }
+
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const sh=mid(P[LSH],P[RSH]),hip=mid(P[LHIP],P[RHIP]);
+  const torso=Math.max(Math.hypot(sh.x-hip.x,sh.y-hip.y),1);
+  const headX=(P[NOSE].x+P[LEAR].x+P[REAR].x)/3;
+  const f=dir;
+
+  // ① 頭の位置：後ろ足 0% 〜 前足 100%
+  const [backX,frontX]=[P[LANK].x,P[RANK].x].sort((a,b)=>a*f-b*f);
+  const stance=Math.max(Math.abs(frontX-backX),torso*.3);
+  push(headHist,(headX-backX)*f/stance*100);
+  // ② 体のかたむき：腰→肩の線がピッチャー側に何度たおれたか
+  push(leanHist,Math.atan2((sh.x-hip.x)*f,hip.y-sh.y)*180/Math.PI);
+  const head=avg(headHist),lean=avg(leanHist);
+
+  const ng=head>=headLimit||lean>=leanLimit;
+  const near=head>=headLimit-10||lean>=leanLimit*.6;
+  ngFrames=ng?ngFrames+1:0;
+  const now=performance.now();
+  if(ngFrames>=2){
+    setBanner('ng','前のめり！ ボールを待って！');flash.classList.add('on');
+    if(now-lastBeep>900){buzzer();lastBeep=now}
+  }else{
+    flash.classList.remove('on');
+    near?setBanner('warn','前に出かけています'):setBanner('ok','OK！ 頭が残っている');
+  }
+
+  // ものさしと線
+  const footY=Math.min(H-lw*4,Math.max(P[LANK].y,P[RANK].y)+H*.03);
+  const limX=backX+(frontX-backX)*headLimit/100;
+  const col=ngFrames>=2?'#ff2a3d':near?'#f59e0b':'#22c55e';
+  ctx.lineWidth=lw*2;ctx.strokeStyle='#ffe14d';
+  ctx.beginPath();ctx.moveTo(backX,footY);ctx.lineTo(frontX,footY);ctx.stroke();
+  ctx.lineWidth=lw;ctx.setLineDash([lw*3,lw*2]);ctx.strokeStyle='#ff2a3d';
+  ctx.beginPath();ctx.moveTo(limX,0);ctx.lineTo(limX,H);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=col;ctx.lineWidth=lw*1.2;
+  ctx.beginPath();ctx.moveTo(headX,0);ctx.lineTo(headX,H);ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(headX,footY,lw*3,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(P[NOSE].x,P[NOSE].y,lw*3,0,7);ctx.fill();
+  ctx.strokeStyle=lean>=leanLimit?'#ff2a3d':'#22c55e';ctx.lineWidth=lw*2;
+  ctx.beginPath();ctx.moveTo(hip.x,hip.y);ctx.lineTo(sh.x,sh.y);ctx.stroke();
+
+  // くらべる用の写真
+  cur={head,lean};
+  if(pending){setShot(pending,grab());pending=null}
+  if(ngFrames===2)peak=-1e9;                       // 前のめりが始まった
+  if(ngFrames>=2&&head>peak+1){peak=head;setShot('ng',grab())}  // いちばん前に出た瞬間を残す
+
+  nums.hidden=false;
+  nums.textContent=`頭の位置 ${head.toFixed(0)}%（上限 ${headLimit}%）／かたむき ${lean.toFixed(0)}度（上限 ${leanLimit}度）`;
+}
+}
+</script>
+</body>
+</html>
