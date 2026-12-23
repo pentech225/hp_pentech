@@ -1,0 +1,9 @@
+/* 教室を押した時に並ぶアイコン。HP・インスタ・YouTube・LINE・Googleマップ（リンク先の目印としてだけ使う） */
+window.ICONS = {
+  hp: ['ホームページ', '<path fill="none" stroke="#17303f" stroke-width="2" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM2.5 12h19M12 2.5c-5.4 5.6-5.4 13.4 0 19M12 2.5c5.4 5.6 5.4 13.4 0 19"/>'],
+  find: ['ホームページをGoogleで探す', '<circle cx="10" cy="10" r="6.5" fill="none" stroke="#17303f" stroke-width="2.4"/><path stroke="#17303f" stroke-width="2.8" d="M15 15l6.5 6.5"/>'],
+  ig: ['インスタグラム', '<path fill="#e1306c" d="M7 1.5h10A5.5 5.5 0 0 1 22.500 7v10a5.500 5.500 0 0 1-5.500 5.500H7A5.500 5.500 0 0 1 1.500 17V7A5.500 5.500 0 0 1 7 1.500z"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.800"/><circle cx="12" cy="12" r="3.300" fill="none" stroke="#fff" stroke-width="1.800"/><circle cx="16.200" cy="7.800" r="1.100" fill="#fff"/>'],
+  yt: ['YouTube', '<path fill="#f00" d="M4 4.500h16a3.200 3.200 0 0 1 3.200 3.200v8.600a3.200 3.200 0 0 1-3.200 3.200H4a3.200 3.200 0 0 1-3.200-3.200V7.700A3.200 3.200 0 0 1 4 4.500z"/><path fill="#fff" d="M9.700 8.300v7.400l6.300-3.700z"/>'],
+  ln: ['LINE', '<path fill="#06c755" d="M12 2C6 2 1.200 5.900 1.200 10.700c0 4.300 3.800 7.900 9 8.600.9.200.8.500.6 1.700-.1.700.1 1 .8.600 4.500-2.500 11.200-6.300 11.200-10.900C22.800 5.900 18 2 12 2z"/><path fill="none" stroke="#fff" stroke-width="1.500" d="M5.500 8.300v4.700h2.300M9.700 8.300v5.400M11.700 13.700V8.500l3 4.500V8.300M19 9h-2.300v4H19M16.700 11H19"/>'],
+  map: ['Googleマップ', '<clipPath id="gm"><path d="M12 1a7.600 7.600 0 0 0-7.600 7.600C4.400 14.200 10.200 16.500 12 23c1.800-6.500 7.600-8.800 7.600-14.400A7.600 7.600 0 0 0 12 1z"/></clipPath><g clip-path="url(#gm)"><path fill="#34a853" d="M0 0h24v24H0z"/><path fill="#fbbc04" d="M0 24V13l12-4.400L9 24z"/><path fill="#ea4335" d="M0 0h9l3 8.600L2 14z"/><path fill="#4285f4" d="M8 0h16v4L12 8.600z"/></g><circle cx="12" cy="8.600" r="2.800" fill="#fff"/>']
+};

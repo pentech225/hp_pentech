@@ -37,8 +37,10 @@ button, a, input, select, textarea { font: inherit; color: inherit; }
 .zoom { position: fixed; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
 .zoom button { width: 44px; height: 44px; background: #fff; border: 1px solid #17303f; font-size: 22px; line-height: 1; cursor: pointer; }
 .zoom button + button { border-top: 0; }
-#tip { z-index: 2; position: fixed; left: 0; top: 0; background: #fff; border: 1px solid #17303f; padding: 8px 12px; font-size: 13px; line-height: 1.5; max-width: 240px; pointer-events: none; }
+#tip { z-index: 2; position: fixed; left: 0; top: 0; background: #fff; border: 1px solid #17303f; padding: 8px 12px; font-size: 13px; line-height: 1.5; max-width: 260px; }
 #tip small { display: block; color: #4d6472; }
+.go { display: flex; margin: 6px -8px -4px; } .go a { width: 44px; height: 48px; padding-top: 5px; text-align: center; text-decoration: none; font-size: 10px; line-height: 1.2; } .go a:hover { background: #e6eef4; } .go svg { display: block; margin: 0 auto; } .go span { display: block; }
+.north { position: fixed; left: 28px; top: 138px; background: #fff; border: 1px solid #17303f; } .north svg { display: block; } .close .cr { background: rgba(238,244,249,.92); padding: 4px 8px; } .close.night .cr { background: rgba(20,34,60,.86); }
 .voice { position: fixed; left: 0; top: 0; background: #fff; border: 1px solid #17303f; padding: 8px 12px; font-size: 13px; line-height: 1.5; width: 180px; pointer-events: none; overflow-wrap: anywhere; }
 .voice small { display: block; color: #4d6472; }
 dialog { border: 1px solid #17303f; padding: 24px; width: min(420px, calc(100vw - 32px)); color: #17303f; }
@@ -48,7 +50,7 @@ dialog label { display: block; font-size: 13px; margin-bottom: 12px; }
 dialog select, dialog textarea { display: block; width: 100%; margin-top: 4px; border: 1px solid #7d909c; padding: 10px; background: #fff; font-size: 16px; }
 dialog p { font-size: 12px; margin: 0 0 14px; color: #4d6472; }
 .side { text-align: right; } .side p { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; } .side small { display: block; font-size: 11px; font-weight: 400; }
-.cr { width: 100%; margin: -6px 0 -12px; font-size: 11px; line-height: 1.5; }
+.cr { width: 100%; margin: -6px 0 -12px; font-size: 11px; line-height: 1.5; } .cr b { display: block; font-size: 14px; }
 .rd { position: fixed; left: 0; top: 0; font-size: 11px; line-height: 1.4; padding: 0 4px; white-space: nowrap; background: #fff; border: 1px solid #a88a3a; }
 .rd.k0 { background: #4d6b88; border-color: #4d6b88; color: #fff; } .rd.k2, .rd.k3 { border-color: #9aa3a8; }
 .head, .cr { transition: color .8s; } .night .head, .night .cr { color: #fff; }
@@ -61,7 +63,7 @@ dialog p { font-size: 12px; margin: 0 0 14px; color: #4d6472; }
 .town { position: fixed; left: 0; top: 0; z-index: 1; background: #d8402f; color: #fff; padding: 5px 12px; font-size: 15px; font-weight: 700; white-space: nowrap; }
 [hidden] { display: none !important; }
 @media (max-width: 700px) {
-  .head { padding: 16px; gap: 8px; } .head h1 { font-size: 17px; } .zip i { width: 16px; height: 23px; margin-left: 2px; font-size: 13px; line-height: 21px; } .zip i:nth-of-type(-n+3) { line-height: 19px; } .zip i:nth-of-type(4) { margin-left: 6px; } .zip b { font-size: 13px; margin-right: 2px; }
+  .north { left: 16px; top: 78px; } .head { padding: 16px; gap: 8px; } .head h1 { font-size: 17px; } .zip i { width: 16px; height: 23px; margin-left: 2px; font-size: 13px; line-height: 21px; } .zip i:nth-of-type(-n+3) { line-height: 19px; } .zip i:nth-of-type(4) { margin-left: 6px; } .zip b { font-size: 13px; margin-right: 2px; }
   .foot { padding: 0 16px 16px; gap: 12px; }
   .chips { gap: 6px; } .chips button { padding: 8px 10px; font-size: 13px; }
   .act { width: 100%; } .act > * { flex: 1; text-align: center; }
@@ -74,11 +76,12 @@ dialog p { font-size: 12px; margin: 0 0 14px; color: #4d6472; }
 <div id="voices"></div>
 <div id="tip" hidden></div>
 <header class="head ui"><h1>尼崎で、その子が<br>一番伸びる習い事を。</h1><div class="side"><label class="zip" id="zipbox"><b aria-hidden="true">〒</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" aria-label="郵便番号7けた。入れると、その町が出ます"></label><p id="zipmsg" role="status" hidden></p><p id="wx" hidden></p><button id="again" type="button">もう一度ひらく</button></div></header>
+<div class="north ui" role="img" aria-label="Nの向きが北"><svg id="north" viewBox="-24 -24 48 48" width="42" height="42"><path fill="#17303f" d="M0-8L8 20 0 14-8 20z"/><text y="-11" text-anchor="middle" font-size="15" font-weight="700" fill="#17303f">N</text></svg></div>
 <div class="zoom ui"><button id="zin" type="button" aria-label="拡大する">＋</button><button id="zout" type="button" aria-label="縮小する">−</button></div>
 <div class="foot ui">
   <div class="chips" id="chips"></div>
   <div class="act"><button class="btn sub" id="write" type="button">声を書く</button><a class="btn" href="/naraigoto/#find" target="_top">教室をさがす</a></div>
-  <p class="cr">道路 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　天気 <a href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener">気象庁の観測</a>を加工　町の場所 <a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 住所データ</a>（CC BY 4.0）を加工</p>
+  <p class="cr"><b id="hito" hidden></b>道路 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　天気 <a href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener">気象庁の観測</a>を加工　町の場所 <a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 住所データ</a>（CC BY 4.0）を加工　郵便番号で調べた町は、町名だけを集計に使います</p>
 </div>
 <dialog id="dlg">
   <div id="vform">
@@ -91,11 +94,14 @@ dialog p { font-size: 12px; margin: 0 0 14px; color: #4d6472; }
   </div>
 </dialog>
 <script src="three.min.js"></script>
-<script src="data.js?v=1224g"></script>
-<script src="roads.js?v=1224g"></script>
-<script src="sora.js?v=1224g"></script>
-<script src="yubin.js?v=1224g"></script>
-<script src="cast.js?v=1224g"></script>
-<script src="app.js?v=1224g"></script>
+<script src="data.js?v=1224k"></script>
+<script src="roads.js?v=1224k"></script>
+<script src="sora.js?v=1224k"></script>
+<script src="yubin.js?v=1224k"></script>
+<script src="cast.js?v=1224k"></script>
+<script src="hito.js?v=1224k"></script>
+<script src="links.js?v=1224k"></script>
+<script src="icons.js?v=1224k"></script>
+<script src="app.js?v=1224k"></script>
 </body>
 </html>

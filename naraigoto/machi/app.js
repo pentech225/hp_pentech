@@ -1,7 +1,7 @@
 /* 雲の始まり（試作）
  * 市の形・教室683件・幹線道路の位置は本物のデータ。天気は気象庁の観測（sora.js）。建物・線路・お城・道の太さと高さはイメージ。
  * 触り方: スマホは1本指で向きと高さ、2本指でつまんで拡大・縮小と移動 / PCは左ドラッグで移動、右ドラッグ（またはShift+左）で向きと高さ、ホイールで拡大
- * 郵便番号: 右上の欄に7けた入れると、その町へ近づいて町名の札を出す（yubin.js。入れた番号はどこにも送らない）
+ * 郵便番号: 右上の欄に7けた入れると、その町へ近づいて町名の札を出す（yubin.js。手で入れた時だけ、町名を集計へ送る＝hito.js）
  * 確認用: ?zip=6610035 で郵便番号を入れた状態にする
  * 確認用: ?z=5&x=-2&y=1.8 で拡大した所を写す / ?t=2.5 で開き具合を止める / ?mode=swim で遊びを選んだ状態にする
  */
@@ -232,6 +232,7 @@
   /* ---- 教室683件の目印（位置は本物。姿は教室の種類ごとのキャラクター） ---- */
   var catG = {}; GROUPS.forEach(function (g, i) { g.cats.forEach(function (c) { catG[c] = i; }); });
   var S = AMA.schools.map(function (s) { return { x: s[0], y: s[1], cat: s[2], name: s[3], area: s[4], g: catG[s[2]], d: rnd(), k: 1 }; });
+  S.forEach(function (s, i) { s.link = (window.LINKS || [])[i] || null; });
   // 種類ごとに1つの形（cast.js）。教室の数だけ並べる
   var KID = .3, castNear = CAST(THREE, SMALL), castFar = CAST(THREE, true, true), kidMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x1a1a1a }), kids = {};
   S.forEach(function (s) { (kids[s.cat] = kids[s.cat] || []).push(s); });
@@ -441,12 +442,12 @@
     $('chips').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.id === mode); });
   });
   var labels = Object.keys(STATIONS).map(function (k) { var d = document.createElement('div'); d.className = 'st'; d.textContent = k; $('labels').appendChild(d); return { el: d, p: new THREE.Vector3(STATIONS[k][0], .5, -STATIONS[k][1]) }; });
-  function place(el, p, dy) {
+  function place(el, p, dy, keep) {
     V.copy(p).project(camera);
     if (V.z > 1 || Math.abs(V.x) > 1.02 || Math.abs(V.y) > 1.02) { el.style.visibility = 'hidden'; return; }
     el.style.visibility = '';
     var x = (V.x + 1) / 2 * innerWidth, y = (1 - V.y) / 2 * innerHeight + (dy || 0), w = el.offsetWidth / 2;
-    x = Math.max(w + 6, Math.min(innerWidth - w - 6, x));
+    x = Math.max(w + 6, Math.min(innerWidth - w - 6, x)); if (keep) y = Math.max(el.offsetHeight + 6, y);
     el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-100%)';
   }
 
@@ -492,6 +493,7 @@
   function pairNow() { var k = Object.keys(fingers), a = fingers[k[0]], b = fingers[k[1]]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }; }
   function release(e) { delete fingers[e.pointerId]; pair = null; }
   cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  cv.addEventListener('mousedown', function (e) { if (e.button === 1) e.preventDefault(); }); // 中クリックの自動スクロールを止めて、角度を変えるのに使う
   cv.addEventListener('pointerdown', function (e) {
     try { cv.setPointerCapture(e.pointerId); } catch (x) { /* 確認用の合成イベントでは取れない */ }
     fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -532,10 +534,11 @@
     zoomTo = Math.max(3.4, Math.min(7, D * .344 * Math.min(1, innerWidth / innerHeight) / (t[3] + .35)));
     dxTo = t[1]; dzTo = -t[2] - LZ; tiltTo = 0; zoomAt = performance.now();
   }
-  $('zip').addEventListener('input', function () { if (!e7) setZip(this.value); });
+  function typed(v) { setZip(v); if ($('zip').value.length === 7 && window.HITO) window.HITO.town(town ? townEl.textContent : '見つからない番号'); }
+  $('zip').addEventListener('input', function () { if (!e7) typed(this.value); });
   var e7 = false; // 日本語入力の変換中は待つ
   $('zip').addEventListener('compositionstart', function () { e7 = true; });
-  $('zip').addEventListener('compositionend', function () { e7 = false; setZip(this.value); });
+  $('zip').addEventListener('compositionend', function () { e7 = false; typed(this.value); });
   $('zip').addEventListener('focus', function () { if (this.value.length === 7) setZip(''); }); // もう一度押したら、入れ直し
 
   /* 道の名前：引いた時は高速と国道だけ、近づくと県道も。見えている間は同じ場所に出し続ける */
@@ -583,7 +586,7 @@
     });
   }
   addEventListener('pointerup', function (e) {
-    var d = drag; release(e); drag = null; if (!d || e.button === 2 || d.mv > 8 || clock < END) return;
+    var d = drag; release(e); drag = null; if (!d || e.button === 1 || e.button === 2 || d.mv > 8 || clock < END) return;
     var best = 26, hit = null;
     S.forEach(function (s) {
       if (mode && GROUPS[s.g].id !== mode) return;
@@ -591,8 +594,24 @@
       var r = Math.hypot((V.x + 1) / 2 * innerWidth - e.clientX, (1 - V.y) / 2 * innerHeight - e.clientY); if (r < best) { best = r; hit = s; }
     });
     if (!hit) return hideTip();
-    tipS = hit; $('tip').textContent = hit.name; var sm = document.createElement('small'); sm.textContent = hit.cat + '・' + hit.area; $('tip').appendChild(sm); $('tip').hidden = false;
+    openTip(hit);
   });
+  /* 教室の札：名前と、行き先のアイコン。確かめられたリンクだけを出す（links.js） */
+  function openTip(s) {
+    var tip = $('tip'), sm = document.createElement('small'), row = document.createElement('div'), L = s.link; tipS = s;
+    tip.textContent = s.name; sm.textContent = s.cat + '・' + s.area; tip.appendChild(sm); row.className = 'go';
+    function add(k, url, head) {
+      var a = document.createElement('a'), I = window.ICONS[k]; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.k = k;
+      a.title = I[0] + (head ? '（本部）' : ''); a.setAttribute('aria-label', s.name + ' ' + a.title);
+      a.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">' + I[1] + '</svg>' + (head ? '<span>本部</span>' : ''); row.appendChild(a);
+    }
+    if (L && window.ICONS) {
+      if (L.hp) add('hp', L.hp[0], L.hp[1]); else add('find', 'https://www.google.com/search?q=' + encodeURIComponent(s.name + ' 尼崎'));
+      ['ig', 'yt', 'ln'].forEach(function (k) { if (L[k]) add(k, L[k][0], L[k][1]); });
+      add('map', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(L.q)); tip.appendChild(row);
+    }
+    tip.hidden = false;
+  }
 
   /* ---- 時間 ---- */
   var END = 5.4, clock = CALM ? END : 0, now = 0, last = 0, skip = false, D = 14, EL = .6, LZ = 0;
@@ -633,7 +652,7 @@
     for (i = 0; i < S.length; i++) {
       var s = S[i], on = !mode || GROUPS[s.g].id === mode, k = pop((t - 3.3 - s.d * 1.1) / .6);
       s.k = FIX !== null ? (on ? 1 : 0) : s.k + ((on ? 1 : 0) - s.k) * Math.min(1, dt * 6);
-      var z = k * s.k * (mode && on ? 1.5 : 1) * KID * near * (.62 + .38 * smooth(1, 3, zoom)), hop = Math.abs(Math.sin(now * 2.2 + s.d * 40)) * .1 * z, y0 = lift + hop; s.top = y0 + z * 1.02; s.mid = y0 + z * .55;
+      var z = k * s.k * (mode && on ? 1.5 : 1) * KID * near * (.62 + .38 * smooth(1, 3, zoom)), hop = Math.abs(Math.sin(now * 2.2 + s.d * 40)) * .1 * z, y0 = lift + hop; s.still = lift + z * 1.1; s.top = y0 + z * 1.02; s.mid = y0 + z * .55;
       P.set(s.x, y0, -s.y); E.setFromEuler(EU.set(lean, face + .35 * Math.sin(now * .9 + s.d * 30), 0, 'YXZ')); V.setScalar(z + .0001); M.compose(P, E, V); if (z > .004) { var im = s.mesh[lod]; P.project(camera); if (P.z < 1 && Math.abs(P.x) < 1.25 && Math.abs(P.y) < 1.35) im.setMatrixAt(im.count++, M); } // 画面の外は描かない。 // いつも顔がこちらを向く
     }
     kids.forEach(function (k) { var m = k[lod], fr = m.userData.fr; m.instanceMatrix.needsUpdate = true; if (fr.length > 1) m.geometry = fr[Math.floor(now * 5.5) % fr.length]; }); // コマを順に見せて動かす
@@ -648,13 +667,16 @@
     if (done) rdl.forEach(function (o) { if (o.at) place(o.el, P.set(o.at[0], o.at[2], -o.at[1]), 8); });
     names.forEach(function (n) { if (n.s) place(n.el, P.set(n.s.x, n.s.top, -n.s.y), -3); });
     if (town && done) place(townEl, town);
-    if (tipS) place($('tip'), P.set(tipS.x, tipS.top, -tipS.y), -5);
+    if (tipS) place($('tip'), P.set(tipS.x, tipS.still, -tipS.y), -5, true); // 跳ねても札は動かさない（押しやすいように）
+    $('north').style.transform = 'rotate(' + (face + Math.sin(now * .12) * .05 * c / zoom).toFixed(3) + 'rad)';
     voices.forEach(function (v) { var u = smooth(0, 2.2, now - v.t), h = .2 + u * 1.2 + .05 * Math.sin(now * 1.4 + v.x); v.b.position.set(v.x, h, -v.y); v.el.hidden = !done; v.el.style.opacity = u; place(v.el, P.set(v.x, h, -v.y), -22); });
     renderer.render(scene, camera);
   }
 
   sunSet(); Object.assign(W, WT); weather();
   if (Q.has('zip')) { setZip(Q.get('zip')); if (FIX !== null) { zoom = zoomTo; dx = dxTo; dz = dzTo; } }
+  if (Q.has('tip')) { var ts = S.filter(function (s) { return s.name.indexOf(Q.get('tip')) >= 0; })[0]; if (ts) { zoom = zoomTo = 5; dx = dxTo = ts.x; dz = dzTo = -ts.y - LZ; openTip(ts); } }
+  if (Q.has('yaw')) yaw = yawTo = parseFloat(Q.get('yaw'));
   if (FIX !== null) { clock = FIX; now = Q.has('n') ? parseFloat(Q.get('n')) : 3; draw(0); setTimeout(function () { draw(0); }, 500); return; }
   setInterval(function () { sunSet(); if (seen && !document.hidden) weather(); }, 6e5);
   var seen = true; // 画面の外にある間は描かない（電池と重さのため）
