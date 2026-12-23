@@ -1,10 +1,13 @@
 /* 雲の始まり（試作）
- * 市の形と教室683件の位置は本物のデータ。建物・線路・お城はイメージ。
- * 触り方: 1本指（左ドラッグ）で向きと高さ / 2本指でつまんで拡大・縮小と移動 / PCはホイールで拡大、右ドラッグで移動
+ * 市の形・教室683件・幹線道路の位置は本物のデータ。天気は気象庁の観測（sora.js）。建物・線路・お城・道の太さと高さはイメージ。
+ * 触り方: スマホは1本指で向きと高さ、2本指でつまんで拡大・縮小と移動 / PCは左ドラッグで移動、右ドラッグ（またはShift+左）で向きと高さ、ホイールで拡大
+ * 郵便番号: 右上の欄に7けた入れると、その町へ近づいて町名の札を出す（yubin.js。入れた番号はどこにも送らない）
+ * 確認用: ?zip=6610035 で郵便番号を入れた状態にする
  * 確認用: ?z=5&x=-2&y=1.8 で拡大した所を写す / ?t=2.5 で開き具合を止める / ?mode=swim で遊びを選んだ状態にする
  */
 (function () {
   'use strict';
+  if (!window.THREE || !window.AMA || !window.CAST) { document.body.classList.add('ready'); return; } // 電波が悪くて部品が欠けた時も、見出しと「教室をさがす」は出す
   var Q = new URLSearchParams(location.search);
   var FIX = Q.has('t') ? parseFloat(Q.get('t')) : null;
   var CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches && FIX === null;
@@ -47,15 +50,32 @@
   document.body.insertBefore(renderer.domElement, document.body.firstChild);
   var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
   scene.add(camera);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c7b4, 0.72));
+  var hemi = new THREE.HemisphereLight(0xffffff, 0xb9c7b4, 0.72); scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xfff1d8, 0.5); sun.position.set(-6, 9, 5); scene.add(sun);
 
-  (function sky() {
-    var c = document.createElement('canvas'); c.width = 4; c.height = 256;
-    var g = c.getContext('2d'), k = g.createLinearGradient(0, 0, 0, 256);
-    k.addColorStop(0, '#9fcdea'); k.addColorStop(.45, '#d5e9f5'); k.addColorStop(1, '#f1f6fa');
-    g.fillStyle = k; g.fillRect(0, 0, 4, 256); scene.background = new THREE.CanvasTexture(c);
-  })();
+  /* ---- 空の色と明るさ。W = いま画面に出ている空、WT = 目ざす空（少しずつ近づける） ---- */
+  var skyC = document.createElement('canvas'); skyC.width = 4; skyC.height = 256;
+  var skyT = new THREE.CanvasTexture(skyC); scene.background = skyT;
+  var W = { cloud: .1, rain: 0, snow: 0, night: 0, dusk: 0 }, WT = Object.assign({}, W), skyKey = '';
+  var DIM = { value: new THREE.Color(1, 1, 1) }, TINT = { value: new THREE.Color(1, 1, 1) }, NIGHT = { value: 0 };
+  function mix3(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
+  function sunSet() { var h = window.SORA ? SORA.sunHeight(Date.now()) : 40; WT.night = smooth(2, -7, h); WT.dusk = smooth(12, 3, h) * (1 - smooth(-2, -8, h)); }
+  function paintSky() {
+    var key = [W.cloud, W.rain, W.night, W.dusk].map(function (v) { return v.toFixed(2); }).join(); if (key === skyKey) return; skyKey = key;
+    var day = [[159, 205, 234], [213, 233, 245], [241, 246, 250]], gray = [[150, 165, 178], [193, 204, 212], [222, 228, 232]], dusk = [[127, 159, 203], [243, 198, 164], [251, 227, 204]], night = [[13, 26, 51], [31, 51, 84], [58, 81, 117]];
+    var g = skyC.getContext('2d'), k = g.createLinearGradient(0, 0, 0, 256);
+    [0, .45, 1].forEach(function (p, i) {
+      var c = mix3(mix3(mix3(day[i], dusk[i], W.dusk), gray[i], W.cloud * .85), night[i], W.night);
+      k.addColorStop(p, 'rgb(' + c.map(Math.round).join() + ')');
+    });
+    g.fillStyle = k; g.fillRect(0, 0, 4, 256); skyT.needsUpdate = true;
+    var d = mix3(mix3([1, 1, 1], [1, .86, .74], W.dusk), [.86, .885, .92], W.cloud); d = mix3(d, [.74, .79, .86], W.rain); d = mix3(d, [.36, .42, .6], W.night);
+    DIM.value.setRGB(d[0], d[1], d[2]); var c = mix3(d, [1, 1, 1], W.night ? .22 : .1); TINT.value.setRGB(c[0], c[1], c[2]); NIGHT.value = W.night;
+    if (kidMat) kidMat.color.setScalar(1 + 1.5 * W.night + .2 * W.cloud * (1 - W.night)); // 暗い空でも教室の目印は見えるように
+    hemi.color.copy(DIM.value); hemi.groundColor.setRGB(.725 * d[0], .78 * d[1], .706 * d[2]);
+    sun.intensity = (.58 - .42 * W.cloud) * (1 - W.night) + .06; veil.material.color.setRGB(.918 * c[0], .949 * c[1], .973 * c[2]);
+    document.body.classList.toggle('night', W.night > .5);
+  }
 
   /* ---- 街の土台 ---- */
   var shape = new THREE.Shape(ring.map(function (p) { return new THREE.Vector2(p[0], p[1]); }));
@@ -106,6 +126,49 @@
     });
   }
 
+  /* ---- 幹線道路（位置は本物。OpenStreetMap） ---- */
+  var RD = window.AMA_ROADS || { names: [], lines: [] }, RK = [{ w: .09, y: .088, c: [.42, .55, .68] }, { w: .11, y: .016, c: [.97, .78, .36] }, { w: .066, y: .014, c: [1, .91, .66] }, { w: .038, y: .012, c: [1, 1, 1] }];
+  var roadPts = {}, taken = {}, RU = { uW: { value: 1 }, uDim: DIM, uNight: NIGHT }, roads = new THREE.Group(); city.add(roads);
+  function cell(x, y) { return Math.round(x / .05) + ',' + Math.round(y / .05); }
+  (function () {
+    var ps = [], ns = [], ys = [], cs = [], ix = [];
+    RD.lines.forEach(function (l) {
+      var k = RK[l[0]], q = [], i; for (i = 0; i < l[2].length; i += 2) q.push([l[2][i], l[2][i + 1]]);
+      var list = roadPts[l[1]] = roadPts[l[1]] || { k: l[0], p: [] }; list.k = Math.min(list.k, l[0]);
+      for (i = 0; i < q.length; i++) {
+        var a = q[Math.max(0, i - 1)], b = q[i], c = q[Math.min(q.length - 1, i + 1)];
+        var u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]], ul = Math.hypot(u[0], u[1]), vl = Math.hypot(v[0], v[1]);
+        if (!ul) { u = v; ul = vl; } if (!vl) { v = u; vl = ul; } ul = ul || 1; vl = vl || 1;
+        var tx = u[0] / ul + v[0] / vl, ty = u[1] / ul + v[1] / vl, tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
+        var m = 1 / Math.max(.6, Math.abs(nx * -u[1] / ul + ny * u[0] / ul)), o = ps.length / 3;
+        [-1, 1].forEach(function (sd) { ps.push(b[0], sd, -b[1]); ns.push(nx * m * sd * k.w / 2, -ny * m * sd * k.w / 2); ys.push(k.y); cs.push(k.c[0], k.c[1], k.c[2]); });
+        if (i) ix.push(o - 2, o - 1, o, o - 1, o + 1, o);
+        if (i) { // 道の上には建物を置かない。地名を出す候補の点もここで拾う
+          var n = Math.max(1, Math.ceil(ul / .04));
+          for (var j = 0; j <= n; j++) {
+            var x = a[0] + (b[0] - a[0]) * j / n, y = a[1] + (b[1] - a[1]) * j / n; if (j % 4 === 0) list.p.push([x, y, k.y]);
+            for (var R = l[0] < 2 ? 2 : 1, e = -R; e <= R; e++) for (var f = -R; f <= R; f++) taken[cell(x + e * .05, y + f * .05)] = 1;
+          }
+        }
+      }
+    });
+    if (!ps.length) return;
+    var g = new THREE.BufferGeometry(); g.setIndex(ix);
+    g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setAttribute('aN', new THREE.Float32BufferAttribute(ns, 2));
+    g.setAttribute('aY', new THREE.Float32BufferAttribute(ys, 1)); g.setAttribute('aC', new THREE.Float32BufferAttribute(cs, 3));
+    [1, 0].forEach(function (edge) { // 縁（少し太く暗い線）の上に、道の色を重ねる
+      var m = new THREE.Mesh(g, new THREE.ShaderMaterial({
+        uniforms: RU, side: THREE.DoubleSide,
+        vertexShader: 'attribute vec2 aN; attribute float aY; attribute vec3 aC; uniform float uW,uNight; uniform vec3 uDim; varying vec3 vC;' +
+          'void main(){ vec2 n=aN*uW' + (edge ? '+normalize(aN)*.008*uW' : '') + '; float y=' + (edge ? 'aY>.05?aY-.012:.007' : 'aY') + ';' +
+          (edge ? 'vC=vec3(.5,.5,.48)*uDim;' : 'vC=mix(aC*uDim,mix(vec3(1.,.74,.38),aC,.25),uNight*.85);') +
+          'gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x+n.x,y,position.z+n.y,1.); }',
+        fragmentShader: 'varying vec3 vC; void main(){ gl_FragColor=vec4(vC,1.); }'
+      }));
+      m.frustumCulled = false; roads.add(m);
+    });
+  })();
+
   /* ---- お城（イメージ。阪神尼崎の南東） ---- */
   var castle = new THREE.Group(), CX = STATIONS['阪神尼崎'][0] + .3, CY = STATIONS['阪神尼崎'][1] - .32;
   (function () {
@@ -127,7 +190,7 @@
     var x, y;
     if (rnd() < .4) { var s0 = st[Math.floor(rnd() * st.length)]; x = s0[0] + gauss() * .55; y = s0[1] + gauss() * .5; }
     else { x = -4.3 + rnd() * 8.5; y = -6.8 + rnd() * 11.7; }
-    if (!inside(x, y) || nearRail(x, y) || Math.hypot(x - CX, y - CY) < .36) continue;
+    if (!inside(x, y) || nearRail(x, y) || taken[cell(x, y)] || Math.hypot(x - CX, y - CY) < .36) continue;
     var near = Math.min.apply(null, st.map(function (s) { return Math.hypot(s[0] - x, s[1] - y); }));
     var port = y < -3.4, h = .05 + rnd() * .09 + (near < .7 ? Math.pow(rnd(), 3) * .5 * (1 - near / .8) : 0);
     bPos.push(x, -y, rnd());
@@ -140,11 +203,11 @@
   bg.setAttribute('aSize', new THREE.InstancedBufferAttribute(new Float32Array(bSize), 3));
   bg.setAttribute('aCol', new THREE.InstancedBufferAttribute(new Float32Array(bCol), 3));
   bg.instanceCount = n;
-  var U = { uT: { value: 0 }, uGrow: { value: 0 }, uMusic: { value: 0 }, uHide: { value: 0 }, uCode: { value: 0 }, uLow: { value: 1 }, uHit: { value: new THREE.Vector3(0, 0, 99) } };
+  var U = { uT: { value: 0 }, uGrow: { value: 0 }, uMusic: { value: 0 }, uHide: { value: 0 }, uCode: { value: 0 }, uLow: { value: 1 }, uHit: { value: new THREE.Vector3(0, 0, 99) }, uDim: DIM, uNight: NIGHT };
   var builds = new THREE.Mesh(bg, new THREE.ShaderMaterial({
     uniforms: U,
     vertexShader: [
-      'attribute vec3 aPos,aSize,aCol; uniform float uT,uGrow,uMusic,uCode,uHide,uLow; uniform vec3 uHit; varying vec3 vC;',
+      'attribute vec3 aPos,aSize,aCol; uniform float uT,uGrow,uMusic,uCode,uHide,uLow,uNight; uniform vec3 uHit,uDim; varying vec3 vC;',
       'void main(){ float r=length(aPos.xy);',
       ' float g=clamp(uGrow*1.7-r*.1-aPos.z*.15,0.,1.); g=(1.-pow(1.-g,3.))*(1.-uHide);',
       ' float h=aSize.y;',
@@ -157,21 +220,26 @@
       ' float l=.8+.2*normal.y+.1*normal.z-.09*normal.x;',
       ' vec3 c=mix(aCol,mix(vec3(.72,.9,.82),vec3(.07,.58,.42),band),uCode*.9);',
       ' c=mix(c,mix(vec3(1.,.86,.91),vec3(.82,.24,.47),clamp(h*1.6,0.,1.)),uMusic*.85);',
-      ' vC=c*l*(.86+.14*position.y);',
+      ' float md=max(uMusic,uCode)*.6; c*=l*(.86+.14*position.y)*mix(uDim,vec3(.9),md);',
+      ' if(normal.y<.5) c=mix(c,vec3(1.,.82,.5),uNight*step(.5,fract(aPos.z*7.))*.75*(1.-md));', // 夜は窓に明かり
+      ' vC=c;',
       ' gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); if(g<=0.) gl_Position=vec4(2.,2.,2.,1.); }'
     ].join('\n'),
     fragmentShader: 'varying vec3 vC; void main(){ gl_FragColor=vec4(vC,1.); }'
   }));
   builds.frustumCulled = false; city.add(builds);
 
-  /* ---- 教室683件の目印（位置は本物） ---- */
+  /* ---- 教室683件の目印（位置は本物。姿は教室の種類ごとのキャラクター） ---- */
   var catG = {}; GROUPS.forEach(function (g, i) { g.cats.forEach(function (c) { catG[c] = i; }); });
   var S = AMA.schools.map(function (s) { return { x: s[0], y: s[1], cat: s[2], name: s[3], area: s[4], g: catG[s[2]], d: rnd(), k: 1 }; });
-  var pinGeo = new THREE.OctahedronGeometry(.062, 0); pinGeo.scale(1, 1.5, 1);
-  var pins = new THREE.InstancedMesh(pinGeo, new THREE.MeshLambertMaterial({ emissive: 0x222222 }), S.length);
-  S.forEach(function (s, i) { pins.setColorAt(i, new THREE.Color(GROUPS[s.g].color)); });
-  pins.frustumCulled = false; city.add(pins);
-  var M = new THREE.Matrix4(), P = new THREE.Vector3(), E = new THREE.Quaternion(), V = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  // 種類ごとに1つの形（cast.js）。教室の数だけ並べる
+  var KID = .3, castNear = CAST(THREE, SMALL), castFar = CAST(THREE, true, true), kidMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x1a1a1a }), kids = {};
+  S.forEach(function (s) { (kids[s.cat] = kids[s.cat] || []).push(s); });
+  kids = Object.keys(kids).map(function (c) {
+    var k = [castFar, castNear].map(function (g) { var m = new THREE.InstancedMesh(g[c][0], kidMat, kids[c].length); m.userData.fr = g[c]; m.frustumCulled = false; m.count = 0; city.add(m); return m; });
+    kids[c].forEach(function (s) { s.mesh = k; }); return k;
+  });
+  var M = new THREE.Matrix4(), P = new THREE.Vector3(), E = new THREE.Quaternion(), V = new THREE.Vector3(), EU = new THREE.Euler();
 
   /* ---- 雲 ---- */
   function cloudTex() {
@@ -192,12 +260,12 @@
     g.putImageData(im, 0, 0); return new THREE.CanvasTexture(c);
   }
   var tex = cloudTex(), quad = new THREE.PlaneGeometry(1, 1);
-  var FRAG = 'uniform sampler2D map; varying vec2 vUv; varying float vA; void main(){ vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb,c.a*vA); if(gl_FragColor.a<.004) discard; }';
+  var FRAG = 'uniform sampler2D map; uniform vec3 uTint; varying vec2 vUv; varying float vA; void main(){ vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb*uTint,c.a*vA); if(gl_FragColor.a<.004) discard; }';
   function cloudMesh(list, vert, uni, front) {
     var g = new THREE.InstancedBufferGeometry(); g.index = quad.index; g.attributes.position = quad.attributes.position; g.attributes.uv = quad.attributes.uv;
     g.setAttribute('aP', new THREE.InstancedBufferAttribute(new Float32Array([].concat.apply([], list.map(function (c) { return c.slice(0, 3); }))), 3));
     g.setAttribute('aQ', new THREE.InstancedBufferAttribute(new Float32Array([].concat.apply([], list.map(function (c) { return c.slice(3, 6); }))), 3));
-    g.instanceCount = list.length; uni.map = { value: tex };
+    g.instanceCount = list.length; uni.map = { value: tex }; uni.uTint = TINT;
     var m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: uni, vertexShader: vert, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: !front }));
     m.frustumCulled = false; m.renderOrder = front ? 50 : 5; return m;
   }
@@ -228,6 +296,47 @@
     'void main(){ vUv=uv; vA=.88; vec4 m=viewMatrix*vec4(aP+vec3(sin(uT*.08+aQ.y)*.35,0.,0.),1.); float a=(aQ.z-.5)*.7;',
     ' m.xy+=mat2(cos(a),sin(a),-sin(a),cos(a))*position.xy*aQ.x*vec2(1.25,.8); gl_Position=projectionMatrix*m; }'
   ].join('\n'), { uT: U.uT }, false));
+
+  // くもり・雨の日に、街の上を流れる薄い雲
+  var OU = { uT: U.uT, uA: { value: 0 } }, ol = [], over;
+  for (i = 0; i < (SMALL ? 12 : 18); i++) ol.push([rnd() * 12 - 6, 1.5 + rnd() * .9, rnd() * 13 - 6, 1.7 + rnd() * 1.7, rnd() * 6.28, rnd()]);
+  over = cloudMesh(ol, [
+    'attribute vec3 aP,aQ; uniform float uT,uA; varying vec2 vUv; varying float vA;',
+    'void main(){ vUv=uv; float x=mod(aP.x+6.+uT*(.1+.05*aQ.z),12.)-6.; vA=uA*(1.-smoothstep(4.5,6.,abs(x)))*(.6+.4*aQ.z);',
+    ' vec4 m=viewMatrix*vec4(x,aP.yz,1.); m.xy+=position.xy*aQ.x*vec2(1.35,.7); gl_Position=projectionMatrix*m; }'
+  ].join('\n'), OU, false); over.renderOrder = 6; scene.add(over);
+
+  /* ---- 雨と雪（見ている場所のまわりに降らせる） ---- */
+  var PU = { uT: U.uT, uC: { value: new THREE.Vector3() }, uS: { value: 1 }, uA: { value: 0 }, uPx: { value: 1 } }, RN = SMALL ? 700 : 1300;
+  function fall(kind) {
+    var a = [], g = new THREE.BufferGeometry(), snow = kind === 'snow';
+    for (var i = 0; i < RN; i++) { var q = [rnd(), rnd(), rnd()]; a.push(q[0], q[1], q[2], 0); if (!snow) a.push(q[0], q[1], q[2], 1); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(a.length / 4 * 3), 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(a, 4));
+    var u = { uT: PU.uT, uC: PU.uC, uS: PU.uS, uPx: PU.uPx, uA: { value: 0 }, uDim: DIM };
+    var m = new THREE.ShaderMaterial({
+      uniforms: u, transparent: true, depthWrite: false,
+      vertexShader: 'attribute vec4 aR; uniform float uT,uS,uPx; uniform vec3 uC; void main(){' + (snow
+        ? ' float y=fract(aR.y-uT*(.055+.03*aR.z)); vec3 p=vec3((aR.x-.5)*13.+.25*sin(uT*.9+aR.z*40.),y*5.,(fract(aR.z*7.3)-.5)*15.); gl_PointSize=uPx*(2.2+2.6*aR.x);'
+        : ' float y=fract(aR.y-uT*(1.25+.4*aR.z)); vec3 p=vec3((aR.x-.5)*13.+aR.w*.03,y*5.+aR.w*.26,(fract(aR.z*7.3)-.5)*15.);') +
+        ' gl_Position=projectionMatrix*viewMatrix*vec4(p*uS+uC,1.); }',
+      fragmentShader: 'uniform float uA; uniform vec3 uDim; void main(){' + (snow ? ' float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(vec3(1.)*mix(uDim,vec3(1.),.6),uA*(1.-d*1.4)); }' : ' gl_FragColor=vec4(mix(vec3(.36,.5,.64),vec3(.75,.86,1.),1.-uDim.r),uA*.55); }')
+    });
+    var o = snow ? new THREE.Points(g, m) : new THREE.LineSegments(g, m); o.frustumCulled = false; o.renderOrder = 7; o.visible = false; scene.add(o);
+    return function (v) { o.visible = v > .02; u.uA.value = Math.min(1, v * 1.6); g.setDrawRange(0, Math.floor(RN * (.35 + .65 * v)) * (snow ? 1 : 2)); };
+  }
+  var rainSet = fall('rain'), snowSet = fall('snow');
+
+  /* ---- いまの天気を取りに行く（10分ごと。画面の外にある間は行かない） ---- */
+  function weather() {
+    if (!window.SORA || !$('wx')) return;
+    SORA.load().then(function (w) {
+      if (!w) throw new Error('決められない');
+      WT.cloud = w.cloud; WT.rain = w.rain; WT.snow = w.snow;
+      $('wx').textContent = 'いまの空 ' + w.label + (w.temp === null ? '' : ' ' + w.temp.toFixed(1) + '℃');
+      var sm = document.createElement('small'); sm.textContent = w.at + ' 近くの観測所'; $('wx').appendChild(sm); $('wx').hidden = false;
+      if (FIX !== null) draw(0);
+    }).catch(function () { WT.cloud = .1; WT.rain = WT.snow = 0; $('wx').hidden = true; }); // 取れない時は、うその天気を出さない
+  }
 
   /* ---- ジャンルごとの遊び ---- */
   function lam(c, o) { return new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {})); }
@@ -376,7 +485,7 @@
   function grab(x0, y0, x1, y1, k) {
     var a = ground(x0, y0); zoomTo = Math.max(1, Math.min(ZMAX, zoomTo * k)); var b = ground(x1, y1);
     if (a && b) { dxTo += a[0] - b[0]; dzTo += a[1] - b[1]; }
-    var f = 1 - 1 / zoomTo; // 引いた時は街の全体に戻る
+    var f = 1 - .62 / zoomTo; // 引いた時は、街が画面の外へ出ない所まで
     dxTo = Math.max(-4.6 * f, Math.min(4.6 * f, dxTo)); dzTo = Math.max((-5.2 - LZ) * f, Math.min((7 - LZ) * f, dzTo));
     zoomAt = performance.now();
   }
@@ -387,7 +496,7 @@
     try { cv.setPointerCapture(e.pointerId); } catch (x) { /* 確認用の合成イベントでは取れない */ }
     fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
     var many = Object.keys(fingers).length; if (clock < 3) skip = true;
-    if (many === 1) drag = { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, mv: 0, pan: e.button === 2 || e.shiftKey };
+    if (many === 1) drag = { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, mv: 0, pan: e.pointerType === 'mouse' && e.button === 0 && !e.shiftKey };
     else { drag = null; pair = many === 2 ? pairNow() : null; }
   });
   addEventListener('pointermove', function (e) {
@@ -410,11 +519,53 @@
   }, { passive: false });
   [['zin', 1.7], ['zout', 1 / 1.7]].forEach(function (b) { $(b[0]).onclick = function () { if (clock >= END) grab(innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2, b[1]); }; });
 
+  /* 郵便番号：はがきの右上のように7つのます。入れると、その町へ近づく */
+  var town = null, townEl = document.createElement('div'); townEl.className = 'town'; townEl.hidden = true; $('labels').appendChild(townEl);
+  function setZip(v) {
+    v = v.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9]/g, '').slice(0, 7);
+    var i = $('zip'); if (i.value !== v) i.value = v;
+    $('zipbox').querySelectorAll('i').forEach(function (b, n) { b.textContent = v[n] || ''; b.classList.toggle('on', n === Math.min(v.length, 6)); });
+    var t = v.length === 7 ? ((window.YUBIN || {})[v] || [])[0] : null, m = $('zipmsg');
+    m.hidden = v.length < 7; m.textContent = t ? '尼崎市' + t[0] : '尼崎の町の番号では見つかりません';
+    town = t ? new THREE.Vector3(t[1], .02, -t[2]) : null; townEl.hidden = !t; if (!t) return;
+    townEl.textContent = t[0]; hideTip(); i.blur(); if (clock < END) skip = true;
+    zoomTo = Math.max(3.4, Math.min(7, D * .344 * Math.min(1, innerWidth / innerHeight) / (t[3] + .35)));
+    dxTo = t[1]; dzTo = -t[2] - LZ; tiltTo = 0; zoomAt = performance.now();
+  }
+  $('zip').addEventListener('input', function () { if (!e7) setZip(this.value); });
+  var e7 = false; // 日本語入力の変換中は待つ
+  $('zip').addEventListener('compositionstart', function () { e7 = true; });
+  $('zip').addEventListener('compositionend', function () { e7 = false; setZip(this.value); });
+  $('zip').addEventListener('focus', function () { if (this.value.length === 7) setZip(''); }); // もう一度押したら、入れ直し
+
+  /* 道の名前：引いた時は高速と国道だけ、近づくと県道も。見えている間は同じ場所に出し続ける */
+  var rdl = RD.names.map(function (n, i) { return { n: n, r: roadPts[i] }; }).filter(function (o) { return o.r && o.r.p.length > 12 && o.n.indexOf('橋') < 0; }).map(function (o) {
+    var e = document.createElement('div'); e.className = 'rd k' + o.r.k; e.textContent = o.n.replace('名神高速道路', '名神高速').replace('阪神高速3号神戸線', '阪神高速 神戸線').replace('阪神高速5号湾岸線', '阪神高速 湾岸線'); e.hidden = true; $('labels').appendChild(e);
+    return { el: e, k: o.r.k, p: o.r.p, at: null };
+  }).sort(function (a, b) { return a.k - b.k; });
+  var rdBox = [];
+  function pickRoads() {
+    var W2 = innerWidth / 2, H2 = innerHeight / 2, box = labels.map(function (l) { V.copy(l.p).project(camera); return { x: (V.x + 1) * W2, y: (1 - V.y) * H2 - 8, w: 34 }; });
+    if (town) { V.copy(town).project(camera); box.push({ x: (V.x + 1) * W2, y: (1 - V.y) * H2 - 16, w: 60 }); }
+    function scr(q) { V.set(q[0], q[2], -q[1]).project(camera); return { q: q, x: (V.x + 1) * W2, y: (1 - V.y) * H2, z: V.z }; }
+    rdBox = town ? [{ x: box[box.length - 1].x, y: box[box.length - 1].y + 14, w: 60 }] : [];
+    rdl.forEach(function (o) {
+      var w = o.el.textContent.length * 6 + 8;
+      function ok(c) { return c.z < 1 && c.x > w + 8 && c.x < innerWidth - w - 60 && c.y > 120 && c.y < innerHeight - 170 && !box.some(function (b) { return Math.abs(b.x - c.x) < b.w + w && Math.abs(b.y - c.y) < 20; }); }
+      var c = null;
+      if (zoom > [0, 0, 1.7, 3][o.k] && amt.swim < .3) {
+        if (o.at) { c = scr(o.at); if (!ok(c)) c = null; }
+        if (!c) c = o.p.map(scr).filter(ok).sort(function (a, b) { return Math.hypot(a.x - W2, a.y - H2) - Math.hypot(b.x - W2, b.y - H2); })[0] || null;
+      }
+      o.at = c && c.q; o.el.hidden = !c; if (c) { var b = { x: c.x, y: c.y, w: w }; box.push(b); rdBox.push({ x: c.x, y: c.y + 20, w: w }); }
+    });
+  }
+
   /* 近づくと、教室の名前が1軒ずつ出る */
   var names = [], nameTick = 0;
   for (i = 0; i < (SMALL ? 9 : 18); i++) { var nd = document.createElement('div'); nd.className = 'nm'; nd.hidden = true; $('labels').appendChild(nd); names.push({ el: nd, s: null }); }
   function pickNames() {
-    var got = [], box = [], cx = innerWidth / 2, cy = innerHeight / 2;
+    var got = [], box = rdBox.slice(), cx = innerWidth / 2, cy = innerHeight / 2;
     if (zoom > 3.2) {
       S.map(function (s) { V.set(s.x, s.top, -s.y).project(camera); return { s: s, x: (V.x + 1) * cx, y: (1 - V.y) * cy, z: V.z }; })
         .filter(function (c) { return c.z < 1 && c.x > 40 && c.x < innerWidth - 40 && c.y > 110 && c.y < innerHeight - 150 && (!mode || GROUPS[c.s.g].id === mode) && c.s !== tipS; })
@@ -432,11 +583,11 @@
     });
   }
   addEventListener('pointerup', function (e) {
-    var d = drag; release(e); drag = null; if (!d || d.pan || d.mv > 8 || clock < END) return;
+    var d = drag; release(e); drag = null; if (!d || e.button === 2 || d.mv > 8 || clock < END) return;
     var best = 26, hit = null;
     S.forEach(function (s) {
       if (mode && GROUPS[s.g].id !== mode) return;
-      V.set(s.x, s.top || .3, -s.y).project(camera);
+      V.set(s.x, s.mid || .3, -s.y).project(camera);
       var r = Math.hypot((V.x + 1) / 2 * innerWidth - e.clientX, (1 - V.y) / 2 * innerHeight - e.clientY); if (r < best) { best = r; hit = s; }
     });
     if (!hit) return hideTip();
@@ -445,7 +596,7 @@
 
   /* ---- 時間 ---- */
   var END = 5.4, clock = CALM ? END : 0, now = 0, last = 0, skip = false, D = 14, EL = .6, LZ = 0;
-  $('again').onclick = function () { clock = 0; skip = false; yawTo = tiltTo = dxTo = dzTo = 0; zoomTo = 1; mode = null; hideTip(); $('chips').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', false); }); };
+  $('again').onclick = function () { clock = 0; skip = false; yawTo = tiltTo = dxTo = dzTo = 0; zoomTo = 1; mode = null; hideTip(); setZip(''); $('chips').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', false); }); };
   function size() {
     var w = innerWidth, h = innerHeight, asp = w / h; renderer.setSize(w, h); camera.aspect = asp; camera.updateProjectionMatrix(); F.uAsp.value = asp;
     if (asp < 1) { EL = .98; D = Math.max(17.5, 5.1 / (.3443 * asp)); LZ = 1.1; } else { EL = .7; D = 16.6; LZ = 1.75; }
@@ -454,7 +605,8 @@
 
   function draw(dt) {
     var t = clock, i;
-    U.uT.value = now;
+    U.uT.value = now; var wk = FIX !== null ? 1 : Math.min(1, dt * 1.2);
+    ['cloud', 'rain', 'snow', 'night', 'dusk'].forEach(function (k) { W[k] += (WT[k] - W[k]) * wk; }); paintSky();
     var open = smooth(.6, 4.1, t); F.uOpen.value = open; veil.material.opacity = 1 - smooth(.9, 2.3, t); veil.visible = open < 1;
     camera.children[0].visible = open < 1;
     U.uGrow.value = clamp((t - 1.9) / 2.3); castle.scale.setScalar(pop((t - 3) / .8) * 1.25 + .001);
@@ -463,7 +615,10 @@
     yaw += (yawTo - yaw) * q0; tilt += (tiltTo - tilt) * q0; zoom += (zoomTo - zoom) * q0; dx += (dxTo - dx) * q0; dz += (dzTo - dz) * q0;
     var c = smooth(.5, 4.9, t), el = 1.45 + (elev(EL + tilt) - 1.45) * c, dist = D * (1.75 - .75 * c) / zoom;
     setCam(yaw + (1 - c) * -.55 + Math.sin(now * .12) * .05 * c / zoom, el, dist, dx * c, (LZ + dz) * c);
-    var near = Math.pow(zoom, -.62), lift = .3 * (.4 + .6 / zoom);
+    var near = Math.pow(zoom, -.52), lift = .2 * (.45 + .55 / zoom), face = yaw + (1 - c) * -.55, lean = -.45 * el;
+    RU.uW.value = 1 - .7 * smooth(1.2, 8, zoom); roads.visible = amt.swim < .3;
+    PU.uC.value.set(dx * c, 0, (LZ + dz) * c); PU.uS.value = Math.pow(zoom, -.85); PU.uPx.value = renderer.getPixelRatio() * (SMALL ? .9 : 1.1);
+    rainSet(W.rain * c); snowSet(W.snow * c); OU.uA.value = .5 * smooth(.35, 1, W.cloud) * c * (1 - smooth(1.2, 2.6, zoom)) * (1 - amt.swim); over.visible = OU.uA.value > .01;
     U.uLow.value = 1 - .62 * smooth(2, 6, zoom); // 近づいたら建物を低くして、目印が隠れないようにする
     document.body.classList.toggle('close', zoom > 2);
 
@@ -474,13 +629,14 @@
     if (amt.sport < .01) U.uHit.value.z = 99;
     U.uHide.value = smooth(0, .55, amt.swim); castle.scale.multiplyScalar(1 - U.uHide.value * .999); U.uMusic.value = amt.music; U.uCode.value = amt.code;
 
+    var lod = zoom > 2.4 ? 1 : 0; kids.forEach(function (k) { k[0].count = k[1].count = 0; });
     for (i = 0; i < S.length; i++) {
       var s = S[i], on = !mode || GROUPS[s.g].id === mode, k = pop((t - 3.3 - s.d * 1.1) / .6);
       s.k = FIX !== null ? (on ? 1 : 0) : s.k + ((on ? 1 : 0) - s.k) * Math.min(1, dt * 6);
-      var z = k * s.k * (mode && on ? 1.75 : 1); z *= near; s.top = lift + ((mode && on ? .14 : 0) + .03 * Math.sin(now * 2 + s.d * 40)) * near;
-      P.set(s.x, s.top, -s.y); E.setFromAxisAngle(UP, now + s.d * 6); V.set(z + .0001, z + .0001, z + .0001); M.compose(P, E, V); pins.setMatrixAt(i, M);
+      var z = k * s.k * (mode && on ? 1.5 : 1) * KID * near * (.62 + .38 * smooth(1, 3, zoom)), hop = Math.abs(Math.sin(now * 2.2 + s.d * 40)) * .1 * z, y0 = lift + hop; s.top = y0 + z * 1.02; s.mid = y0 + z * .55;
+      P.set(s.x, y0, -s.y); E.setFromEuler(EU.set(lean, face + .35 * Math.sin(now * .9 + s.d * 30), 0, 'YXZ')); V.setScalar(z + .0001); M.compose(P, E, V); if (z > .004) { var im = s.mesh[lod]; P.project(camera); if (P.z < 1 && Math.abs(P.x) < 1.25 && Math.abs(P.y) < 1.35) im.setMatrixAt(im.count++, M); } // 画面の外は描かない。 // いつも顔がこちらを向く
     }
-    pins.instanceMatrix.needsUpdate = true;
+    kids.forEach(function (k) { var m = k[lod], fr = m.userData.fr; m.instanceMatrix.needsUpdate = true; if (fr.length > 1) m.geometry = fr[Math.floor(now * 5.5) % fr.length]; }); // コマを順に見せて動かす
 
     trains.forEach(function (r) {
       var L = r.len[r.len.length - 1] - .5, q = (now * .05 + r.off) % 1 * 2, a = q > 1 ? 2 - q : q; a = a * a * (3 - 2 * a);
@@ -488,14 +644,19 @@
     });
     var done = t >= END - .9; document.body.classList.toggle('ready', done);
     if (done) labels.forEach(function (l) { place(l.el, l.p); });
-    if (done && (nameTick++ % 8 === 0 || FIX !== null)) pickNames();
-    names.forEach(function (n) { if (n.s) place(n.el, P.set(n.s.x, n.s.top, -n.s.y), -10); });
-    if (tipS) place($('tip'), P.set(tipS.x, tipS.top, -tipS.y), -14);
+    if (done && (nameTick++ % 8 === 0 || FIX !== null)) { pickRoads(); pickNames(); }
+    if (done) rdl.forEach(function (o) { if (o.at) place(o.el, P.set(o.at[0], o.at[2], -o.at[1]), 8); });
+    names.forEach(function (n) { if (n.s) place(n.el, P.set(n.s.x, n.s.top, -n.s.y), -3); });
+    if (town && done) place(townEl, town);
+    if (tipS) place($('tip'), P.set(tipS.x, tipS.top, -tipS.y), -5);
     voices.forEach(function (v) { var u = smooth(0, 2.2, now - v.t), h = .2 + u * 1.2 + .05 * Math.sin(now * 1.4 + v.x); v.b.position.set(v.x, h, -v.y); v.el.hidden = !done; v.el.style.opacity = u; place(v.el, P.set(v.x, h, -v.y), -22); });
     renderer.render(scene, camera);
   }
 
+  sunSet(); Object.assign(W, WT); weather();
+  if (Q.has('zip')) { setZip(Q.get('zip')); if (FIX !== null) { zoom = zoomTo; dx = dxTo; dz = dzTo; } }
   if (FIX !== null) { clock = FIX; now = Q.has('n') ? parseFloat(Q.get('n')) : 3; draw(0); setTimeout(function () { draw(0); }, 500); return; }
+  setInterval(function () { sunSet(); if (seen && !document.hidden) weather(); }, 6e5);
   var seen = true; // 画面の外にある間は描かない（電池と重さのため）
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(cv);
   (function loop(ms) {
