@@ -1,0 +1,77 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<script src="/ga4-tracking.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>英語 押したら鳴る練習ページ</title>
+<meta name="description" content="英語の短い会話を、ボタンを押して聞きながら練習できるページです。音はお使いの端末の読み上げ機能で鳴ります。">
+<link rel="canonical" href="https://www.pentech.info/lang/english/"><style>
+body{font-family:"Yu Gothic UI","Hiragino Sans",sans-serif;margin:0 auto;max-width:760px;padding:16px;color:#222;background:#fff}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.note{font-size:14px;color:#555;margin:0 0 12px}
+section{display:flex;gap:12px;padding:12px 0;border-top:1px solid #ddd}section p{margin:0 0 8px;font-size:15px}
+button{font:inherit;color:inherit;border:1px solid #bbb;background:#fff;border-radius:0;cursor:pointer}
+.play{flex:0 0 52px;height:52px;font-size:20px;background:#1f4e79;color:#fff;border-color:#1f4e79}
+.ws{display:flex;flex-wrap:wrap;gap:6px}.w{padding:6px 10px;text-align:center;user-select:none}
+.w b,.w span,.w i{display:block;font-style:normal}.w b{font-size:19px}.w span{font-size:14px;color:#1f4e79}.w i{font-size:14px}
+.bar{position:sticky;top:0;z-index:1;display:flex;gap:6px;padding:8px 0;background:#fff;border-bottom:1px solid #bbb}
+.bar button{flex:1;min-height:48px;padding:4px;font-size:14px}#all{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.no-ja .ja,.no-ja .w i,.no-kana .w span{display:none}
+button.on,.bar button.on{background:#ffe08a;color:#222}
+</style><style>.hint{font-size:13px;color:#555;margin:0 0 12px}.warn{background:#fff3cd;border:1px solid #e0c060;padding:10px;font-size:14px;margin:0 0 12px}</style>
+</head><body><h1>英語 押したら鳴る練習ページ</h1>
+<p class="note">青い▶＝1文ぜんぶ。四角＝そのかたまりだけ。上から 英語・発音・意味。A＝声をかける人（低めの声）、B＝相手（高めの声）</p>
+<p class="hint">声は、お使いの端末の読み上げ機能です（端末によって声が変わります）。音が出ないときは、マナーモードと音量をお確かめください。</p><p id="novoice" class="warn" hidden>この端末に英語の読み上げの声が見つかりませんでした。iPhone・iPad＝設定→アクセシビリティ→読み上げコンテンツ→声→英語を追加。Android＝設定→ユーザー補助（またはシステム）→テキスト読み上げ→英語の音声データを入れる。PC＝Chrome か Edge で開いてください。</p>
+<div class="bar"><button id="all">▶ 通しで聞く</button>
+<button data-hide="no-ja" data-name="日本語">日本語をかくす</button>
+<button data-hide="no-kana" data-name="カタカナ">カタカナをかくす</button></div>
+<section><button class="play" data-k="A:Excuse me," aria-label="1-1 を聞く">▶</button><div><p>1-1　A　<span class="ja">すみません</span></p><div class="ws"><button class="w" data-k="A:Excuse me,"><b lang="en">Excuse me,</b><span>エクスキューズ ミー</span><i>すみません</i></button></div></div></section>
+<section><button class="play" data-k="A:Do you have a minute?" aria-label="1-2 を聞く">▶</button><div><p>1-2　A　<span class="ja">少しお時間ありますか</span></p><div class="ws"><button class="w" data-k="A:Do you have"><b lang="en">Do you have</b><span>ドゥ ユー ハヴ</span><i>ありますか</i></button><button class="w" data-k="A:a minute?"><b lang="en">a minute?</b><span>ア ミニット？</span><i>少しの時間</i></button></div></div></section>
+<section><button class="play" data-k="A:I&#x27;m practicing English." aria-label="1-3 を聞く">▶</button><div><p>1-3　A　<span class="ja">英語を練習しています</span></p><div class="ws"><button class="w" data-k="A:I&#x27;m practicing"><b lang="en">I&#x27;m practicing</b><span>アイム プラクティスィング</span><i>練習しています</i></button><button class="w" data-k="A:English."><b lang="en">English.</b><span>イングリッシュ</span><i>英語を</i></button></div></div></section>
+<section><button class="play" data-k="A:Could you practice with me?" aria-label="1-4 を聞く">▶</button><div><p>1-4　A　<span class="ja">一緒に練習してもらえますか</span></p><div class="ws"><button class="w" data-k="A:Could you"><b lang="en">Could you</b><span>クッジュー</span><i>もらえますか</i></button><button class="w" data-k="A:practice"><b lang="en">practice</b><span>プラクティス</span><i>練習して</i></button><button class="w" data-k="A:with me?"><b lang="en">with me?</b><span>ウィズ ミー？</span><i>ぼくと一緒に</i></button></div></div></section>
+<section><button class="play" data-k="B:Sure, I&#x27;d be happy to!" aria-label="2-1 を聞く">▶</button><div><p>2-1　B　<span class="ja">もちろん、喜んで！</span></p><div class="ws"><button class="w" data-k="B:Sure,"><b lang="en">Sure,</b><span>シュア</span><i>もちろん</i></button><button class="w" data-k="B:I&#x27;d be happy to!"><b lang="en">I&#x27;d be happy to!</b><span>アイド ビー ハッピー トゥー！</span><i>喜んで！</i></button></div></div></section>
+<section><button class="play" data-k="B:Where are you from?" aria-label="2-2 を聞く">▶</button><div><p>2-2　B　<span class="ja">どこから来たんですか</span></p><div class="ws"><button class="w" data-k="B:Where"><b lang="en">Where</b><span>ウェア</span><i>どこ</i></button><button class="w" data-k="B:are you from?"><b lang="en">are you from?</b><span>アー ユー フロム？</span><i>から来たんですか</i></button></div></div></section>
+<section><button class="play" data-k="A:I&#x27;m from Amagasaki, near Osaka." aria-label="3-1 を聞く">▶</button><div><p>3-1　A　<span class="ja">大阪の近くの尼崎から来ました</span></p><div class="ws"><button class="w" data-k="A:I&#x27;m from"><b lang="en">I&#x27;m from</b><span>アイム フロム</span><i>〜から来ました</i></button><button class="w" data-k="A:Amagasaki,"><b lang="en">Amagasaki,</b><span>アマガサキ</span><i>尼崎</i></button><button class="w" data-k="A:near Osaka."><b lang="en">near Osaka.</b><span>ニア オオサカ</span><i>大阪の近くの</i></button></div></div></section>
+<section><button class="play" data-k="A:I teach programming to kids." aria-label="3-2 を聞く">▶</button><div><p>3-2　A　<span class="ja">子どもにプログラミングを教えています</span></p><div class="ws"><button class="w" data-k="A:I teach"><b lang="en">I teach</b><span>アイ ティーチ</span><i>教えています</i></button><button class="w" data-k="A:programming"><b lang="en">programming</b><span>プログラミング</span><i>プログラミングを</i></button><button class="w" data-k="A:to kids."><b lang="en">to kids.</b><span>トゥー キッズ</span><i>子どもに</i></button></div></div></section>
+<section><button class="play" data-k="A:What&#x27;s your name?" aria-label="3-3 を聞く">▶</button><div><p>3-3　A　<span class="ja">お名前は何ですか</span></p><div class="ws"><button class="w" data-k="A:What&#x27;s"><b lang="en">What&#x27;s</b><span>ワッツ</span><i>何ですか</i></button><button class="w" data-k="A:your name?"><b lang="en">your name?</b><span>ユア ネイム？</span><i>あなたの名前は</i></button></div></div></section>
+<section><button class="play" data-k="B:I&#x27;m Jiwoo." aria-label="4-1 を聞く">▶</button><div><p>4-1　B　<span class="ja">ジウです</span></p><div class="ws"><button class="w" data-k="B:I&#x27;m Jiwoo."><b lang="en">I&#x27;m Jiwoo.</b><span>アイム ジウ</span><i>ジウです</i></button></div></div></section>
+<section><button class="play" data-k="B:I&#x27;m from Seoul." aria-label="4-2 を聞く">▶</button><div><p>4-2　B　<span class="ja">ソウルから来ました</span></p><div class="ws"><button class="w" data-k="B:I&#x27;m from"><b lang="en">I&#x27;m from</b><span>アイム フロム</span><i>〜から来ました</i></button><button class="w" data-k="B:Seoul."><b lang="en">Seoul.</b><span>ソウル</span><i>ソウル</i></button></div></div></section>
+<section><button class="play" data-k="B:I&#x27;m traveling around Japan." aria-label="4-3 を聞く">▶</button><div><p>4-3　B　<span class="ja">日本を旅行しています</span></p><div class="ws"><button class="w" data-k="B:I&#x27;m traveling"><b lang="en">I&#x27;m traveling</b><span>アイム トラヴェリング</span><i>旅行しています</i></button><button class="w" data-k="B:around Japan."><b lang="en">around Japan.</b><span>アラウンド ジャパン</span><i>日本のあちこちを</i></button></div></div></section>
+<section><button class="play" data-k="A:I love basketball." aria-label="5-1 を聞く">▶</button><div><p>5-1　A　<span class="ja">バスケが大好きです</span></p><div class="ws"><button class="w" data-k="A:I love"><b lang="en">I love</b><span>アイ ラヴ</span><i>大好きです</i></button><button class="w" data-k="A:basketball."><b lang="en">basketball.</b><span>バスケットボール</span><i>バスケが</i></button></div></div></section>
+<section><button class="play" data-k="A:I play every Friday night." aria-label="5-2 を聞く">▶</button><div><p>5-2　A　<span class="ja">毎週金曜の夜にしています</span></p><div class="ws"><button class="w" data-k="A:I play"><b lang="en">I play</b><span>アイ プレイ</span><i>しています</i></button><button class="w" data-k="A:every Friday night."><b lang="en">every Friday night.</b><span>エヴリ フライデイ ナイト</span><i>毎週金曜の夜に</i></button></div></div></section>
+<section><button class="play" data-k="A:What do you like?" aria-label="5-3 を聞く">▶</button><div><p>5-3　A　<span class="ja">あなたは何が好きですか</span></p><div class="ws"><button class="w" data-k="A:What"><b lang="en">What</b><span>ワット</span><i>何が</i></button><button class="w" data-k="A:do you like?"><b lang="en">do you like?</b><span>ドゥ ユー ライク？</span><i>好きですか</i></button></div></div></section>
+<section><button class="play" data-k="B:I love spicy food." aria-label="6-1 を聞く">▶</button><div><p>6-1　B　<span class="ja">辛い食べ物が大好きです</span></p><div class="ws"><button class="w" data-k="B:I love"><b lang="en">I love</b><span>アイ ラヴ</span><i>大好きです</i></button><button class="w" data-k="B:spicy food."><b lang="en">spicy food.</b><span>スパイスィー フード</span><i>辛い食べ物が</i></button></div></div></section>
+<section><button class="play" data-k="B:Especially gyoza!" aria-label="6-2 を聞く">▶</button><div><p>6-2　B　<span class="ja">とくに餃子！</span></p><div class="ws"><button class="w" data-k="B:Especially"><b lang="en">Especially</b><span>イスペシャリー</span><i>とくに</i></button><button class="w" data-k="B:gyoza!"><b lang="en">gyoza!</b><span>ギョーザ！</span><i>餃子！</i></button></div></div></section>
+<section><button class="play" data-k="A:Me too!" aria-label="7-1 を聞く">▶</button><div><p>7-1　A　<span class="ja">ぼくも！</span></p><div class="ws"><button class="w" data-k="A:Me too!"><b lang="en">Me too!</b><span>ミー トゥー！</span><i>ぼくも！</i></button></div></div></section>
+<section><button class="play" data-k="A:There&#x27;s a great gyoza place near the station." aria-label="7-2 を聞く">▶</button><div><p>7-2　A　<span class="ja">駅の近くにおいしい餃子の店があります</span></p><div class="ws"><button class="w" data-k="A:There&#x27;s"><b lang="en">There&#x27;s</b><span>ゼアズ</span><i>あります</i></button><button class="w" data-k="A:a great gyoza place"><b lang="en">a great gyoza place</b><span>ア グレイト ギョーザ プレイス</span><i>おいしい餃子の店が</i></button><button class="w" data-k="A:near the station."><b lang="en">near the station.</b><span>ニア ザ ステイション</span><i>駅の近くに</i></button></div></div></section>
+<section><button class="play" data-k="A:Do you want to go together?" aria-label="7-3 を聞く">▶</button><div><p>7-3　A　<span class="ja">一緒に行きませんか</span></p><div class="ws"><button class="w" data-k="A:Do you want to"><b lang="en">Do you want to</b><span>ドゥ ユー ウォントゥ</span><i>〜しませんか</i></button><button class="w" data-k="A:go together?"><b lang="en">go together?</b><span>ゴー トゥゲザー？</span><i>一緒に行く</i></button></div></div></section>
+<section><button class="play" data-k="B:I&#x27;d love to!" aria-label="8-1 を聞く">▶</button><div><p>8-1　B　<span class="ja">ぜひ！</span></p><div class="ws"><button class="w" data-k="B:I&#x27;d love to!"><b lang="en">I&#x27;d love to!</b><span>アイド ラヴ トゥー！</span><i>ぜひ！</i></button></div></div></section>
+<section><button class="play" data-k="B:Let&#x27;s exchange contacts." aria-label="8-2 を聞く">▶</button><div><p>8-2　B　<span class="ja">連絡先を交換しましょう</span></p><div class="ws"><button class="w" data-k="B:Let&#x27;s exchange"><b lang="en">Let&#x27;s exchange</b><span>レッツ イクスチェインジ</span><i>交換しましょう</i></button><button class="w" data-k="B:contacts."><b lang="en">contacts.</b><span>コンタクツ</span><i>連絡先を</i></button></div></div></section>
+<section><button class="play" data-k="B:Thank you for asking me!" aria-label="8-3 を聞く">▶</button><div><p>8-3　B　<span class="ja">声をかけてくれてありがとう！</span></p><div class="ws"><button class="w" data-k="B:Thank you"><b lang="en">Thank you</b><span>サンキュー</span><i>ありがとう</i></button><button class="w" data-k="B:for asking me!"><b lang="en">for asking me!</b><span>フォー アスキング ミー！</span><i>声をかけてくれて</i></button></div></div></section>
+<h2 class="ex">止まったときの言葉</h2>
+<section class="spare"><button class="play" data-k="A:Sorry, could you say that again, slowly?" aria-label="予備 を聞く">▶</button><div><p>予備　A　<span class="ja">すみません、もう一度ゆっくり言ってもらえますか</span></p><div class="ws"><button class="w" data-k="A:Sorry,"><b lang="en">Sorry,</b><span>ソーリー</span><i>すみません</i></button><button class="w" data-k="A:could you say that"><b lang="en">could you say that</b><span>クッジュー セイ ザット</span><i>言ってもらえますか</i></button><button class="w" data-k="A:again,"><b lang="en">again,</b><span>アゲイン</span><i>もう一度</i></button><button class="w" data-k="A:slowly?"><b lang="en">slowly?</b><span>スロウリー？</span><i>ゆっくり</i></button></div></div></section>
+<script>const LANG="en-US";
+let GAP=800; // 通しのとき、文と文の間（ミリ秒）
+const ss=window.speechSynthesis,all=document.getElementById("all"),warn=document.getElementById("novoice");
+const line=[...document.querySelectorAll("section:not(.spare) .play")];
+let on=null,pos=-1,timer=0,tok=0,vs=[];
+const norm=s=>(s||"").replace("_","-").toLowerCase();
+function pick(final){vs=ss?ss.getVoices().filter(v=>norm(v.lang).startsWith(LANG.slice(0,2))):[];
+const ex=vs.filter(v=>norm(v.lang)===LANG.toLowerCase());vs=ex.concat(vs.filter(v=>!ex.includes(v)));
+if(vs.length)warn.hidden=true;else if(final)warn.hidden=false}
+if(ss){pick(false);ss.onvoiceschanged=()=>pick(false);setTimeout(()=>pick(true),2000)}else warn.hidden=false;
+function off(){if(on)on.classList.remove("on");on=null}
+function stopAll(){clearTimeout(timer);pos=-1;all.classList.remove("on");all.textContent="▶ 通しで聞く"}
+function done(){off();if(pos<0)return;if(++pos<line.length)timer=setTimeout(step,GAP);else stopAll()}
+function ring(b){off();if(!ss){warn.hidden=false;stopAll();return}
+const my=++tok;ss.cancel();on=b;b.classList.add("on");
+const k=b.dataset.k,who=k[0],u=new SpeechSynthesisUtterance(k.slice(2));
+u.lang=LANG;u.rate=0.9;u.pitch=who==="A"?0.85:1.2; // 端末の声が1つでも、2人の声の高さを変えて聞き分けられるように
+const v=vs.length?(who==="A"?vs[0]:(vs[1]||vs[0])):null;if(v)try{u.voice=v}catch(_){}
+u.onend=()=>{if(my===tok)done()};
+u.onerror=ev=>{if(my!==tok||ev.error==="interrupted"||ev.error==="canceled")return;off();stopAll();warn.hidden=false};
+ss.speak(u)}
+function step(){ring(line[pos]);line[pos].closest("section").scrollIntoView({block:"center",behavior:"smooth"})}
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.hide){const h=document.body.classList.toggle(b.dataset.hide);b.classList.toggle("on",h);
+b.textContent=b.dataset.name+(h?"を出す":"をかくす");return}
+if(b===all){if(pos>=0){stopAll();tok++;if(ss)ss.cancel();off();return}
+pos=0;all.classList.add("on");all.textContent="■ 止める";step();return}
+stopAll();ring(b)});
+</script></body></html>
