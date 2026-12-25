@@ -9,11 +9,88 @@
     --sidebar-w: 232px;
     --topbar-h: 56px;
     --nav-text: #333333;
-    --nav-muted: #666666;
+    --nav-muted: #595959;
     --nav-line: #e6e6e6;
-    --nav-primary: #4A90E2;
+    --nav-primary: #1F5FA8;
     --nav-accent: #F5A623;
-    --nav-line-green: #06C755;
+}
+
+/* ---------- 全ページ共通の文字の色（2026-12-26） ----------
+   水色とオレンジの文字は白地で読みにくいので、リンクは濃い青、強調は黒にする。
+   各ページの <style> より後に読まれるので、ここで全ページに効く。オレンジはボタンの地だけに使い、文字は黒。 */
+html.has-sidebar {
+    --primary: #1F5FA8;
+}
+html.has-sidebar .event-title,
+html.has-sidebar .games-title,
+html.has-sidebar .coming-soon-title,
+html.has-sidebar .contact-title,
+html.has-sidebar .success-title,
+html.has-sidebar .faq-page-title,
+html.has-sidebar .q-mark,
+html.has-sidebar .greeting-highlight,
+html.has-sidebar .values-title,
+html.has-sidebar .reservation-title,
+html.has-sidebar .meta .status,
+html.has-sidebar .date-header-container.today .date-header-date,
+html.has-sidebar .date-header-container.today .date-header-weekday,
+html.has-sidebar .date-header.today {
+    color: var(--nav-text);
+}
+/* オレンジ地のボタンと印。ページに直接書かれた白文字（style="color: white"）にも勝つように !important */
+html.has-sidebar .submit-button,
+html.has-sidebar .btn-accent,
+html.has-sidebar .event-cta-button,
+html.has-sidebar .game-fullscreen-btn,
+html.has-sidebar .fullscreen-close-btn,
+html.has-sidebar .plan .badge,
+html.has-sidebar .price-section .cta a,
+html.has-sidebar .today-badge,
+html.has-sidebar .work-category {
+    color: var(--nav-text) !important;
+}
+
+html.has-sidebar details.faq-card summary .q-mark {
+    color: var(--nav-text);
+}
+/* 水色や黄色のぼかし・浮いた影・左だけの色線をやめ、白地にそろえる（CLAUDE.md の指針）。
+   game-event.html の直接書きの背景にも勝つように !important */
+html.has-sidebar body,
+html.has-sidebar .faq-page-section,
+html.has-sidebar .contact-section,
+html.has-sidebar .event-section,
+html.has-sidebar .greeting-section,
+html.has-sidebar .reservation-section,
+html.has-sidebar .values-section,
+html.has-sidebar .event-highlight,
+html.has-sidebar .value-highlight {
+    background: #ffffff !important;
+}
+html.has-sidebar .faq-card,
+html.has-sidebar .contact-form,
+html.has-sidebar .contact-card,
+html.has-sidebar .event-card,
+html.has-sidebar .game-card,
+html.has-sidebar .greeting-content,
+html.has-sidebar .value-card,
+html.has-sidebar .reservation-form,
+html.has-sidebar .school-type-selection-section,
+html.has-sidebar .grade-selection-section {
+    box-shadow: none !important;
+}
+html.has-sidebar .faq-disclaimer {
+    padding: 0;
+    background: none;
+    border-left: 0;
+}
+/* 見出しの前の絵文字の飾りは出さない */
+html.has-sidebar .event-icon,
+html.has-sidebar .value-icon {
+    display: none;
+}
+html.has-sidebar .btn-lg {
+    margin: 6px;
+    box-shadow: none;
 }
 
 /* 既存ヘッダー用の上余白を打ち消す */
@@ -95,6 +172,25 @@ html.has-sidebar body {
     color: var(--nav-primary);
     font-weight: bold;
 }
+/* よく見る6つを大きく、残りは小さく（中身は js/site-nav.js） */
+.sb-nav-main a {
+    padding: 10px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+.sb-nav-sub {
+    margin: 12px 24px 0;
+    padding-top: 10px;
+    border-top: 1px solid #dddddd;
+}
+.sb-nav-sub a {
+    padding: 6px 0;
+    font-size: 0.82rem;
+    color: var(--nav-muted);
+}
+.sb-close {
+    display: none;
+}
 
 .sb-actions {
     margin-top: auto;
@@ -126,25 +222,16 @@ html.has-sidebar body {
 }
 .sb-btn-primary {
     background: var(--nav-accent);
-    color: #ffffff;
+    color: var(--nav-text);
 }
-.sb-btn-primary:hover {
-    background: #e09400;
-}
-.sb-btn-outline {
+.sb-btn-outline,
+.sb-btn-line {
     background: #ffffff;
     color: var(--nav-text);
-    border-color: #cccccc;
-}
-.sb-btn-outline:hover {
     border-color: var(--nav-text);
 }
-.sb-btn-line {
-    background: var(--nav-line-green);
-    color: #ffffff;
-}
-.sb-btn-line:hover {
-    background: #05b04a;
+.site-sidebar .sb-btn:hover {
+    text-decoration: underline;
 }
 
 /* ---------- 上部バー（モバイル） ---------- */
@@ -211,48 +298,49 @@ header.site-topbar {
         max-height: none;
         margin: 0;
     }
-    .sb-toggle {
-        width: 48px;
-        height: 48px;
-        padding: 0;
+    .sb-toggle,
+    .sb-close {
+        min-width: 44px;
+        height: 44px;
+        padding: 0 8px;
         margin: 0;
         border: 0;
         background: none;
+        color: var(--nav-text);
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: bold;
+        white-space: nowrap;
         cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
     }
+    /* js/site-nav.js が文字の「メニュー」に替えるまでの三本線 */
     .sb-toggle span {
         display: block;
         width: 24px;
         height: 2px;
+        margin: 5px auto;
         background: var(--nav-text);
-        transition: transform 0.2s, opacity 0.2s;
     }
-    .sb-toggle[aria-expanded="true"] span:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
-    }
-    .sb-toggle[aria-expanded="true"] span:nth-child(2) {
-        opacity: 0;
-    }
-    .sb-toggle[aria-expanded="true"] span:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
+    .sb-close {
+        display: block;
+        position: absolute;
+        top: 6px;
+        right: 8px;
     }
 
     .site-sidebar {
+        left: auto;
+        right: 0;
         width: min(84vw, 300px);
         z-index: 1200;
-        transform: translateX(-100%);
+        border-right: 0;
+        transform: translateX(100%);
         transition: transform 0.25s ease;
         visibility: hidden;
     }
     .site-sidebar.is-open {
         transform: translateX(0);
         visibility: visible;
-        box-shadow: 0 0 24px rgba(0,0,0,0.12);
     }
     .sb-overlay {
         position: fixed;
@@ -270,8 +358,7 @@ header.site-topbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .site-sidebar,
-    .sb-toggle span {
+    .site-sidebar {
         transition: none;
     }
 }
@@ -400,10 +487,10 @@ header.site-topbar {
     color: inherit;
 }
 @media (max-width: 1023px) {
-    /* 上部バーの中、ハンバーガーの左に置く */
+    /* 上部バーの中、「メニュー」の左に置く */
     .site-search-btn {
         top: 6px;
-        right: 60px;
+        right: 92px;
         border-color: transparent;
     }
 }

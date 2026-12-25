@@ -32,361 +32,12 @@
     </script>
 
     <!-- パスワード保護 -->
-    <script src="html/config.js"></script>
-    <script src="html/password-check.js"></script>
-    <script src="html/matomo-tracking.js"></script>
-    
-    <style>
-        :root {
-            --primary: #4A90E2;
-            --accent: #F5A623;
-            --text: #333333;
-            --bg: #FAFAFA;
-            --white: #FFFFFF;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.8;
-        }
-        .container {
-            padding: 0 20px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        /* ヘッダー */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: var(--white);
-            padding: 15px 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            width: 100%;
-        }
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-        .header-brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .header-logo {
-            max-height: 50px;
-            width: auto;
-        }
-        .header-brand > a:first-child {
-            text-decoration: none;
-            display: inline-block;
-            transition: opacity 0.2s;
-        }
-        .header-brand > a:first-child:hover {
-            opacity: 0.8;
-        }
-        .header-school-name {
-            font-size: 1.2rem;
-            color: var(--text);
-            font-weight: normal;
-            white-space: nowrap;
-        }
-        .header-phone {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary);
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .header-phone:hover {
-            text-decoration: underline;
-        }
-        .header-line-button {
-            background-color: #06C755;
-            color: white;
-            text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 0;
-            font-size: 0.9rem;
-            font-weight: bold;
-            white-space: nowrap;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .header-line-button:hover {
-            background-color: #05B04A;
-            transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-        }
-        .header-nav {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            width: 100%;
-            padding-top: 10px;
-            border-top: 1px solid #eee;
-        }
-        .header-nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            padding: 5px 10px;
-            border-radius: 0;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-        .header-nav a:hover {
-            color: var(--primary);
-            background-color: #f0f8ff;
-        }
-        
-        /* メインセクション */
-        .blog-article-section {
-            padding: 56px 0;
-            background: var(--white);
-        }
-        .article-header {
-            padding: 0;
-            margin-bottom: 40px;
-        }
-        .article-meta {
-            display: flex;
-            align-items: baseline;
-            gap: 16px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-        }
-        .article-date {
-            color: #777;
-            font-size: 0.9rem;
-            white-space: nowrap;
-        }
-        .article-category {
-            color: var(--primary);
-            font-size: 0.9rem;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .article-title {
-            font-size: 2rem;
-            color: var(--text);
-            margin: 0;
-            font-weight: bold;
-            line-height: 1.45;
-        }
-        .article-subtitle {
-            font-size: 1.3rem;
-            color: var(--text);
-            font-weight: 500;
-            line-height: 1.6;
-        }
-        .article-content {
-            padding: 0;
-            margin-bottom: 30px;
-        }
-        .article-content h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-top: 40px;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 4px solid var(--accent);
-            font-weight: bold;
-        }
-        .article-content h2:first-child {
-            margin-top: 0;
-        }
-        .article-content h3 {
-            font-size: 1.5rem;
-            color: var(--text);
-            margin-top: 30px;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-        .article-content p {
-            font-size: 1.1rem;
-            color: var(--text);
-            margin-bottom: 25px;
-            line-height: 2;
-        }
-        .article-content strong {
-            color: var(--accent);
-            font-weight: bold;
-        }
-        .article-content ul,
-        .article-content ol {
-            margin: 25px 0;
-            padding-left: 35px;
-        }
-        .article-content li {
-            margin-bottom: 15px;
-            line-height: 2;
-            font-size: 1.1rem;
-        }
-        .article-content blockquote {
-            padding: 25px 30px;
-            margin: 30px 0;
-            border-radius: 0;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--text);
-            line-height: 1.8;
-        }
-        .highlight-box {
-            border: 1px solid var(--primary);
-            border-radius: 0;
-            padding: 30px;
-            margin: 30px 0;
-        }
-        .highlight-box h3 {
-            color: var(--primary);
-            margin-top: 0;
-            font-size: 1.5rem;
-        }
-        .cta-box {
-            background: var(--accent);
-            color: white;
-            border-radius: 0;
-            padding: 40px;
-            margin: 40px 0;
-            text-align: center;
-        }
-        .cta-box h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: white;
-        }
-        .cta-box p {
-            font-size: 1.2rem;
-            margin-bottom: 25px;
-            color: white;
-        }
-        .cta-button {
-            display: inline-block;
-            padding: 18px 50px;
-            background: white;
-            color: var(--accent);
-            border-radius: 0;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.2rem;
-            transition: background 0.2s;
-        }
-        .cta-button:hover {
-            background: #fff6e6;
-        }
-        .article-navigation {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-        .nav-link {
-            display: inline-block;
-            padding: 12px 25px;
-            background: var(--white);
-            color: var(--primary);
-            border: 2px solid var(--primary);
-            border-radius: 0;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.2s;
-        }
-        .nav-link:hover {
-            background: var(--primary);
-            color: white;
-        }
-        .back-to-list {
-            text-align: center;
-            margin-top: 30px;
-        }
-        
-        footer {
-            padding: 20px;
-            text-align: center;
-            background: #444;
-            color: white;
-            font-size: 0.8rem;
-            margin-top: 40px;
-        }
-        footer a {
-            color: white;
-            text-decoration: none;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 768px) {
-            .header-top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            .header-brand {
-                width: 100%;
-                justify-content: space-between;
-            }
-            .header-line-button {
-                width: 100%;
-                justify-content: center;
-                font-size: 0.85rem;
-                padding: 8px 16px;
-            }
-            .header-nav {
-                gap: 10px;
-            }
-            .header-nav a {
-                font-size: 0.85rem;
-                padding: 5px 8px;
-            }
-            .article-header {
-                margin-bottom: 28px;
-            }
-            .article-title {
-                font-size: 1.5rem;
-            }
-            .article-subtitle {
-                font-size: 1.1rem;
-            }
-            .article-content {
-                padding: 0;
-            }
-            .article-content h2 {
-                font-size: 1.5rem;
-            }
-            .article-content h3 {
-                font-size: 1.3rem;
-            }
-            .article-content p {
-                font-size: 1rem;
-            }
-            .cta-box {
-                padding: 30px 20px;
-            }
-            .cta-box h3 {
-                font-size: 1.4rem;
-            }
-        }
-    </style>
+    <script src="../config.js"></script>
+    <script src="../password-check.js"></script>
+    <script src="../matomo-tracking.js"></script>
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet" href="../../css/blog.css">
     <link rel="stylesheet" href="../../css/layout.css">
 </head>
 <body>
@@ -413,28 +64,41 @@
         <div class="sb-actions">
             <a href="tel:06-6438-8277" class="sb-tel">06-6438-8277<small>お電話でのお問い合わせ</small></a>
             <a href="../../html/reserve.html" class="sb-btn sb-btn-primary">無料体験を予約する</a>
-            <a href="../../html/reserve.html" class="sb-btn sb-btn-outline">資料請求</a>
-            <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="sb-btn sb-btn-line">LINEで質問</a>
+            <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="sb-btn sb-btn-line">LINEで質問する</a>
         </div>
     </aside>
     <div class="sb-overlay" id="sb-overlay" hidden></div>
 
     <section class="blog-article-section">
         <div class="container">
-            <!-- 記事ヘッダー -->
+            <p class="crumb"><a href="../../index.html">ホーム</a> ＞ <a href="index.html">ブログ</a></p>
             <div class="article-header">
-                <div class="article-meta">
-                    <span class="article-date">2026.02.05</span>
-                    <span class="article-category">教室長からのメッセージ</span>
-                </div>
                 <h1 class="article-title">なぜ今、プログラミングなのか？</h1>
                 <p class="article-subtitle">尼崎の子どもたちを、未来の創造者に。</p>
+                <div class="article-meta"><span>2026.02.05</span><span>子育てと学び</span></div>
             </div>
 
-            <!-- 記事本文 -->
+            <div class="sum">
+                <h2>3行でわかること</h2>
+                <ul>
+                    <li>尼崎の子どもたちには、「使う側」だけでなく「作る側」になってほしいと考えています</li>
+                    <li>できるかどうかは才能ではなく、始めるタイミングと学ぶ環境の問題だと考えています</li>
+                    <li>個別指導なので、お子さまのペースに合わせて一つずつ進めます</li>
+                </ul>
+            </div>
+
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 id="toc-title">目次</h2>
+                <ol>
+                    <li><a href="#why">なぜ今、プログラミングなのか？</a></li>
+                    <li><a href="#change">尼崎の子どもたちを、どう変えたいのか？</a></li>
+                    <li><a href="#thought">私たちの想い</a></li>
+                </ol>
+            </nav>
+
             <div class="article-content">
-                <p style="font-size: 1.3rem; font-weight: bold; color: var(--primary); margin-bottom: 30px;">
-                    「うちの子、ゲームばかりして...」「将来が不安...」「何を習わせればいいの？」
+                <p>
+                    <strong>「うちの子、ゲームばかりして...」「将来が不安...」「何を習わせればいいの？」</strong>
                 </p>
 
                 <p>
@@ -445,7 +109,7 @@
                     でも、その不安を<strong>希望に変える</strong>のが、プログラミング教育です。
                 </p>
 
-                <h2>なぜ今、プログラミングなのか？</h2>
+                <h2 id="why">なぜ今、プログラミングなのか？</h2>
 
                 <p>
                     10年後、20年後。AIが当たり前の時代。ロボットが働き、自動運転が普及し、あらゆるものがインターネットにつながる時代。
@@ -455,7 +119,6 @@
                     その時、子どもたちは二つの道に分かれます。
                 </p>
 
-           
                 <h3>「使う側」と「作る側」</h3>
                 <p>
                     <strong>「使う側」</strong>は、誰かが作ったものを使うだけ。指示されたことをこなすだけ。AIに仕事を奪われる可能性がある。
@@ -463,20 +126,19 @@
                 <p>
                     <strong>「作る側」</strong>は、新しい価値を生み出す。問題を解決する。AIを活用して、より良い未来を作る。
                 </p>
-          
 
                 <p>
                     尼崎の子どもたちには、<strong>「作る側」</strong>になってほしい。
                 </p>
 
                 <blockquote>
-                    ゲームを遊ぶだけでなく、<strong>ゲームを作る</strong>。<br>
-                    アプリを使うだけでなく、<strong>アプリを作る</strong>。<br>
-                    動画を見るだけでなく、<strong>動画を作る</strong>。<br><br>
+                    ゲームを遊ぶだけでなく、ゲームを作る。<br>
+                    アプリを使うだけでなく、アプリを作る。<br>
+                    動画を見るだけでなく、動画を作る。<br><br>
                     そんな未来の創造者に。
                 </blockquote>
 
-                <h2>尼崎の子どもたちを、どう変えたいのか？</h2>
+                <h2 id="change">尼崎の子どもたちを、どう変えたいのか？</h2>
 
                 <p>
                     私は、大手メーカーのエンジニアとして、現場で技術の最前線を見てきました。そして、あることに気づいたのです。
@@ -526,7 +188,7 @@
                     その自信は、プログラミングだけでなく、学校の勉強にも、部活動にも、人生のあらゆる場面で活きてきます。
                 </p>
 
-                <h2>私たちの想い</h2>
+                <h2 id="thought">私たちの想い</h2>
 
                 <p>
                     iTeen武庫之荘校は、創立6年目を迎えました。この6年間、たくさんの子どもたちの成長を見てきました。
@@ -549,37 +211,34 @@
                     そう言ってもらえるように。
                 </p>
 
-                <div class="cta-box">
-                    <h3>まずは、無料体験から</h3>
-                    <p>
-                        手ぶらでOK。堅苦しい説明はありません。<br>
-                        まずは、お子様の「楽しい！」という反応を見てください。
-                    </p>
-                    <a href="html/reserve.html" class="cta-button">無料体験を予約する →</a>
-                </div>
-
-                <p style="text-align: center; margin-top: 40px; font-size: 1.2rem; font-weight: bold; color: var(--primary);">
-                    尼崎の子どもたちの未来を、一緒に作りませんか？
+                <p>
+                    <strong>尼崎の子どもたちの未来を、一緒に作りませんか？</strong>
                 </p>
             </div>
 
-            <!-- ナビゲーション -->
-            <div class="article-navigation">
-                <a href="index.html" class="nav-link">← ブログ一覧に戻る</a>
-                <a href="index.html" class="nav-link">次の記事 →</a>
+            <div class="cta">
+                <p>お子さまが楽しめそうか、60分の無料体験で見てみてください。</p>
+                <div>
+                    <a href="../reserve.html" class="btn btn-main">無料体験を予約する</a>
+                    <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="btn">LINEで質問する</a>
+                </div>
             </div>
 
-            <div class="back-to-list">
-                <a href="index.html" class="nav-link">ブログ一覧に戻る</a>
+            <div class="more">
+                <h2>ほかの記事</h2>
+                <ul>
+                    <li><a href="26_1225_01.html">学校の「情報」の学びが変わる予定です<small>2026.12.25</small></a></li>
+                    <li><a href="26_1101_01.html">道具を使いこなすと、見える世界が変わる<small>2026.11.01</small></a></li>
+                </ul>
+                <a href="index.html">ブログ一覧へ</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p><a href="../index.html#access">アクセス・営業時間はこちら</a></p>
+        <p><a href="../../index.html#access">アクセス・営業時間はこちら</a></p>
         <p>&copy; 2025 iTeen 武庫之荘校</p>
     </footer>
     <script src="../../js/site-nav.js"></script>
 </body>
 </html>
-

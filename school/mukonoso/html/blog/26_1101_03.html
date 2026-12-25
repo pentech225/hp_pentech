@@ -40,14 +40,6 @@
 
     <!-- 共通CSS -->
     <link rel="stylesheet" href="../../css/blog.css">
-    <style>
-        /* この記事用（school/mukonoso/CLAUDE.md のデザイン指針に合わせ、角丸・装飾背景・左の色線は使わない） */
-        .article-content figure { margin: 30px 0; }
-        .article-content figure img { width: 100%; height: auto; border-radius: 0; }
-        .article-content figcaption { font-size: 0.85rem; color: #666; margin-top: 8px; line-height: 1.7; }
-        .article-content .sources { margin-top: 50px; font-size: 0.9rem; line-height: 1.8; color: #555; }
-        .article-content .sources li { font-size: 0.9rem; margin-bottom: 8px; }
-    </style>
     <link rel="stylesheet" href="../../css/layout.css">
 </head>
 <body>
@@ -82,13 +74,31 @@
 
     <section class="blog-article-section">
         <div class="container">
+            <p class="crumb"><a href="../../index.html">ホーム</a> ＞ <a href="index.html">ブログ</a></p>
             <div class="article-header">
-                <div class="article-meta">
-                    <span class="article-date">2026.11.01</span>
-                    <span class="article-category">教室長からのメッセージ</span>
-                </div>
-                <h1 class="article-title">子どもが伸び続けるのは「ちょうどいい課題」があるとき<br>― チクセントミハイの「フローの階段」から考える、授業の役割</h1>
+                <h1 class="article-title">子どもが伸び続けるのは「ちょうどいい課題」があるとき</h1>
+                <p class="article-subtitle">チクセントミハイの「フローの階段」から考える、授業の役割</p>
+                <div class="article-meta"><span>2026.11.01</span><span>子育てと学び</span></div>
             </div>
+
+            <div class="sum">
+                <h2>3行でわかること</h2>
+                <ul>
+                    <li>夢中になりやすいのは、課題の難しさと自分のスキルがつり合っているときです</li>
+                    <li>同じ課題のままでは退屈に変わるので、上達したら一段上げます</li>
+                    <li>「つまらない」「できない」は、課題の高さが合っていないサインかもしれません</li>
+                </ul>
+            </div>
+
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 id="toc-title">目次</h2>
+                <ol>
+                    <li><a href="#flow">人が夢中になる「フロー」</a></li>
+                    <li><a href="#bored">フローは、放っておくと退屈に変わる</a></li>
+                    <li><a href="#role">授業の本当の役割は「課題を置くこと」</a></li>
+                    <li><a href="#home">ご家庭でも使える見方です</a></li>
+                </ol>
+            </nav>
 
             <div class="article-content">
                 <p>
@@ -104,10 +114,10 @@
                 <p>
                     知識が増えただけでは、まだ半分です。「もっとやりたい」という気持ちが子どもの中に残っていないと、教室を出たところで伸びが止まってしまいます。
                     では、その気持ちはどうすれば育つのでしょうか。ここで役に立つのが、心理学者チクセントミハイの「フロー」という考え方です。
-                    <a href="www.amazon.co.jp/dp/4790706141">Amazon 書籍 チクセントミハイ フロー体験喜びの現象学</a>
+                    <a href="https://www.amazon.co.jp/dp/4790706141" target="_blank" rel="noopener noreferrer">Amazon 書籍 チクセントミハイ フロー体験喜びの現象学</a>
                 </p>
 
-                <h2>人が夢中になる「フロー」</h2>
+                <h2 id="flow">人が夢中になる「フロー」</h2>
                 <p>
                     チクセントミハイは、時間を忘れるほど何かに没頭している状態を「フロー」と名づけ、
                     それが起きやすいのは<strong>挑戦する課題の難しさと、自分のスキルがつり合っているとき</strong>だと述べました。
@@ -123,7 +133,7 @@
                     <figcaption>フローの階段。チクセントミハイ『フロー体験 喜びの現象学』の図（A1〜A4）をもとに、教室での課題の出し方として作図しました。右の4項目は原典の内容ではなく、教室での運用としての整理です。</figcaption>
                 </figure>
 
-                <h2>フローは、放っておくと退屈に変わる</h2>
+                <h2 id="bored">フローは、放っておくと退屈に変わる</h2>
                 <p>
                     この図でいちばん大事なのは、<strong>同じ課題のままでは、夢中は長続きしない</strong>ということです。
                 </p>
@@ -137,7 +147,7 @@
                     上達すればするほど、次の課題も少しずつ難しくなっていく。だから、伸び続けることができるのです。
                 </p>
 
-                <h2>授業の本当の役割は「課題を置くこと」</h2>
+                <h2 id="role">授業の本当の役割は「課題を置くこと」</h2>
                 <p>
                     こう考えると、授業での大人の仕事は、たくさん説明することではありません。
                     <strong>その子が「いま」どの高さにいるかを見て、ちょうどいい課題を置き続けること</strong>です。
@@ -157,7 +167,7 @@
                     <li><strong>くり返す</strong>：上達したら、また一段上げる。</li>
                 </ol>
 
-                <h2>ご家庭でも使える見方です</h2>
+                <h2 id="home">ご家庭でも使える見方です</h2>
                 <p>
                     この図は、プログラミングに限らず、勉強やスポーツ、お手伝いにも当てはまります。
                     お子さんが「つまらない」と言うときは、簡単すぎるのかもしれません。
@@ -175,26 +185,35 @@
                     一人ひとりの「いまの高さ」をよく見て、ちょうどいい課題を置き続けてまいります。
                 </p>
 
+            </div>
+
+            <div class="cta">
+                <p>お子さまが楽しめそうか、60分の無料体験で見てみてください。</p>
+                <div>
+                    <a href="../reserve.html" class="btn btn-main">無料体験を予約する</a>
+                    <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="btn">LINEで質問する</a>
+                </div>
+            </div>
+
                 <div class="sources">
-                    <p><strong style="color: var(--text);">出典・参考</strong></p>
+                    <h2>出典・参考</h2>
                     <ul>
                         <li>M. チクセントミハイ『フロー体験 喜びの現象学』今村浩明 訳、世界思想社、1996年</li>
                         <li>Csikszentmihalyi, M. (1990) <em>Flow: The Psychology of Optimal Experience</em>. Harper &amp; Row.</li>
                         <li>記事中の図と「課題の出し方の4つの基準」は、上の本の考え方をもとに教室長が教室向けに整理したものです。</li>
                     </ul>
                 </div>
+
+            <div class="more">
+                <h2>ほかの記事</h2>
+                <ul>
+                    <li><a href="26_1101_02.html">「やりたくてたまらない」は、育てられる<small>2026.11.01</small></a></li>
+                    <li><a href="26_1101_01.html">道具を使いこなすと、見える世界が変わる<small>2026.11.01</small></a></li>
+                </ul>
+                <a href="index.html">ブログ一覧へ</a>
             </div>
         </div>
     </section>
-
-    <div class="article-navigation">
-        <a href="index.html" class="nav-link">← ブログ一覧に戻る</a>
-        <a href="index.html" class="nav-link">次の記事 →</a>
-    </div>
-
-    <div class="back-to-list">
-        <a href="index.html" class="nav-link">ブログ一覧に戻る</a>
-    </div>
 
     <footer>
         <p><a href="../../index.html#access">アクセス・営業時間はこちら</a></p>

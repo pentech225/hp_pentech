@@ -38,19 +38,6 @@
 
     <!-- 共通CSS -->
     <link rel="stylesheet" href="../../css/blog.css">
-    <style>
-        /* この記事用：出典（school/mukonoso/CLAUDE.md のデザイン指針に合わせ、角丸・装飾背景は使わない） */
-        .article-content .sources {
-            margin-top: 50px;
-            font-size: 0.9rem;
-            line-height: 1.8;
-            color: #555;
-        }
-        .article-content .sources li {
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
-    </style>
     <link rel="stylesheet" href="../../css/layout.css">
 </head>
 <body>
@@ -85,13 +72,31 @@
 
     <section class="blog-article-section">
         <div class="container">
+            <p class="crumb"><a href="../../index.html">ホーム</a> ＞ <a href="index.html">ブログ</a></p>
             <div class="article-header">
-                <div class="article-meta">
-                    <span class="article-date">2026.11.01</span>
-                    <span class="article-category">教室長からのメッセージ</span>
-                </div>
-                <h1 class="article-title">「やりたくてたまらない」は、育てられる<br>― 子どもの中にある種を見つけて、育てるということ</h1>
+                <h1 class="article-title">「やりたくてたまらない」は、育てられる</h1>
+                <p class="article-subtitle">子どもの中にある種を見つけて、育てるということ</p>
+                <div class="article-meta"><span>2026.11.01</span><span>子育てと学び</span></div>
             </div>
+
+            <div class="sum">
+                <h2>3行でわかること</h2>
+                <ul>
+                    <li>やる気の種は、もともとその子の中にあると考えています</li>
+                    <li>「自分で選んだ」「自分にもできる」「信じてくれる人がいる」の3つが大切です</li>
+                    <li>聞く、言葉にして返す、本物を見せる、小さく勝たせる、環境を整える、の5つで育てます</li>
+                </ul>
+            </div>
+
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 id="toc-title">目次</h2>
+                <ol>
+                    <li><a href="#seed">種は、もともとその子の中にある</a></li>
+                    <li><a href="#three">人が自分から動き出す、3つの条件</a></li>
+                    <li><a href="#five">わくわくを育てる、5つの関わり方</a></li>
+                    <li><a href="#adult">大人のほうこそ、わくわくしていたい</a></li>
+                </ol>
+            </nav>
 
             <div class="article-content">
                 <p>
@@ -107,7 +112,7 @@
                     プログラミングを教えるのは、そのための手段です。今回は、この考えについて書いてみます。
                 </p>
 
-                <h2>種は、もともとその子の中にある</h2>
+                <h2 id="seed">種は、もともとその子の中にある</h2>
                 <p>
                     「やる気を出させる」という言い方がありますが、私は少し違うと思っています。
                     やる気は、大人が外から押し込むものではありません。<strong>種は、もともとその子の中にあります</strong>。
@@ -122,7 +127,7 @@
                     夢中になれるものとの出会いは、生き方そのものを変える力を持っていると私は感じています。
                 </p>
 
-                <h2>人が自分から動き出す、3つの条件</h2>
+                <h2 id="three">人が自分から動き出す、3つの条件</h2>
                 <p>
                     では、人はどんなときに「やりたくてたまらない」と感じるのでしょうか。
                     心理学者のデシとライアンは、人が内側からやる気を持つには、次の3つが満たされていることが大切だと整理しています（自己決定理論）。
@@ -137,7 +142,7 @@
                     そう思えたとき、はじめてわくわくが行動に変わります。
                 </p>
 
-                <h2>わくわくを育てる、5つの関わり方</h2>
+                <h2 id="five">わくわくを育てる、5つの関わり方</h2>
                 <p>
                     この3つの条件を満たすために、私が大切にしている関わり方を5つの段階に分けてみました。
                 </p>
@@ -188,7 +193,7 @@
                     通う曜日と時間が決まっていて、同じように作品を作っている仲間がいる。そういう「続けられる場」があることが、教室の大切な役割だと思っています。
                 </p>
 
-                <h2>大人のほうこそ、わくわくしていたい</h2>
+                <h2 id="adult">大人のほうこそ、わくわくしていたい</h2>
                 <p>
                     <strong>子どもにわくわくしてほしいなら、まず大人がわくわくしていること</strong>です。
                     子どもは、言葉よりも大人の背中をよく見ています。
@@ -213,8 +218,18 @@
                     これからも、一人ひとりの中にある種を見つけ、育てていけるよう、子どもたちと向き合ってまいります。
                 </p>
 
+            </div>
+
+            <div class="cta">
+                <p>お子さまが楽しめそうか、60分の無料体験で見てみてください。</p>
+                <div>
+                    <a href="../reserve.html" class="btn btn-main">無料体験を予約する</a>
+                    <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="btn">LINEで質問する</a>
+                </div>
+            </div>
+
                 <div class="sources">
-                    <p><strong style="color: var(--text);">出典・参考</strong></p>
+                    <h2>出典・参考</h2>
                     <ul>
                         <li>Ryan, R. M., &amp; Deci, E. L. (2000) "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being." <em>American Psychologist</em>, 55(1), 68–78.（<a href="https://doi.org/10.1037/0003-066X.55.1.68" target="_blank" rel="noopener noreferrer">論文ページ</a>）</li>
                         <li>Bandura, A. (1977) "Self-efficacy: Toward a unifying theory of behavioral change." <em>Psychological Review</em>, 84(2), 191–215.（<a href="https://doi.org/10.1037/0033-295X.84.2.191" target="_blank" rel="noopener noreferrer">論文ページ</a>）</li>
@@ -223,18 +238,17 @@
                         <li>記事中の5つの関わり方は、上の研究を参考に教室長が整理したもので、研究そのものが示した手順ではありません。</li>
                     </ul>
                 </div>
+
+            <div class="more">
+                <h2>ほかの記事</h2>
+                <ul>
+                    <li><a href="26_1101_03.html">子どもが伸び続けるのは「ちょうどいい課題」があるとき<small>2026.11.01</small></a></li>
+                    <li><a href="26_1101_01.html">道具を使いこなすと、見える世界が変わる<small>2026.11.01</small></a></li>
+                </ul>
+                <a href="index.html">ブログ一覧へ</a>
             </div>
         </div>
     </section>
-
-    <div class="article-navigation">
-        <a href="index.html" class="nav-link">← ブログ一覧に戻る</a>
-        <a href="index.html" class="nav-link">次の記事 →</a>
-    </div>
-
-    <div class="back-to-list">
-        <a href="index.html" class="nav-link">ブログ一覧に戻る</a>
-    </div>
 
     <footer>
         <p><a href="../../index.html#access">アクセス・営業時間はこちら</a></p>

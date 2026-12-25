@@ -1,7 +1,56 @@
 /**
+ * メニューの中身（2026-12-26〜、項目はここ1か所で決める）。
+ * よく見る6つを上に大きく、残りを下に小さく並べる。各ページの <nav class="sb-nav"> に書いてある12項目は、
+ * このスクリプトが動かないときの控え。今いるページの印（aria-current）は、控えの印を引きつぐ。
+ */
+(function () {
+    const script = document.currentScript;
+    const nav = document.querySelector('#site-sidebar .sb-nav');
+    if (!script || !nav) return;
+    const base = new URL('../', script.src); // school/mukonoso/
+    const MAIN = [
+        ['コース', 'index.html#courses'],
+        ['料金', 'html/price.html'],
+        ['生徒作品', 'student/work/index.html'],
+        ['よくある質問', 'html/faq.html'],
+        ['アクセス', 'index.html#access'],
+        ['ブログ', 'html/blog/index.html']
+    ];
+    const SUB = [
+        ['ホーム', 'index.html'],
+        ['イベント', 'html/game-event.html'],
+        ['活動の様子', 'html/katudou.html'],
+        ['講師', 'index.html#teachers'],
+        ['大切にしていること', 'html/values.html'],
+        ['お問い合わせ', 'html/contact.html']
+    ];
+    const here = nav.querySelector('[aria-current="page"]');
+    const current = here ? here.textContent.trim() : '';
+
+    function group(className, items) {
+        const div = document.createElement('div');
+        div.className = className;
+        items.forEach(function (item) {
+            const a = document.createElement('a');
+            a.href = new URL(item[1], base).href;
+            a.textContent = item[0];
+            if (item[0] === current) a.setAttribute('aria-current', 'page');
+            div.appendChild(a);
+        });
+        return div;
+    }
+    nav.replaceChildren(group('sb-nav-main', MAIN), group('sb-nav-sub', SUB));
+
+    // 「資料請求」は、無料体験と同じ予約ページが開くだけなので出さない
+    document.querySelectorAll('.sb-actions .sb-btn-outline').forEach(function (a) { a.remove(); });
+    const line = document.querySelector('.sb-actions .sb-btn-line');
+    if (line) line.textContent = 'LINEで質問する';
+})();
+
+/**
  * サイト共通ナビゲーションの開閉（モバイル・タブレットのドロワー）。
  * マークアップは各ページの <aside class="site-sidebar"> と <header class="site-topbar">、見た目は css/layout.css。
- * PC（1024px以上）ではサイドバーが常に表示されるので、このスクリプトは何もしない。
+ * PC（1024px以上）ではサイドバーが常に表示されるので、開閉はしない。
  */
 (function () {
     const sidebar = document.getElementById('site-sidebar');
@@ -11,20 +60,29 @@
 
     const desktop = window.matchMedia('(min-width: 1024px)');
 
+    // 三本線ではなく、文字の「メニュー」「閉じる」にする
+    toggle.removeAttribute('aria-label');
+    toggle.textContent = 'メニュー';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'sb-close';
+    close.textContent = '閉じる';
+    sidebar.prepend(close);
+
     function setOpen(open) {
         sidebar.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
         overlay.hidden = !open;
         document.documentElement.classList.toggle('sb-locked', open);
-        if (open) {
-            const first = sidebar.querySelector('a');
-            if (first) first.focus();
-        }
+        if (open) close.focus();
     }
 
     toggle.addEventListener('click', function () {
         setOpen(!sidebar.classList.contains('is-open'));
+    });
+    close.addEventListener('click', function () {
+        setOpen(false);
+        toggle.focus();
     });
     overlay.addEventListener('click', function () {
         setOpen(false);

@@ -76,12 +76,6 @@
     <script src="js/blog-data.js"></script>
     
     <link rel="stylesheet" href="./css/style.css">
-    <style>
-        .atmosphere-instagram-link:hover img {
-            transform: scale(1.1);
-            opacity: 1;
-        }
-    </style>
     <!-- ヘッダー・ナビの寸法とスクロール余白は css/layout.css で管理する -->
     <link rel="stylesheet" href="css/layout.css">
 </head>
@@ -116,65 +110,14 @@
     </aside>
     <div class="sb-overlay" id="sb-overlay" hidden></div>
 
-    <!-- ヒーロー（トップ画像カルーセル＋キャッチコピー） -->
-    <section class="top-image-section" id="top">
-        <div class="hero-overlay">
-            <div class="hero-overlay-inner">
-                <h1 class="hero-headline"><span class="hero-eyebrow">武庫之荘の個別指導プログラミング教室 iTeen武庫之荘校</span>「行きたい」と自分から言った、<br>はじめての習い事。</h1>
-                <p class="hero-subcopy">サッカーや水泳も習わせてきたけれど、子どもの方から「通いたい」と言ってきたのは初めてでした。（武庫東小学校 高学年 お母様）<br>作りたいものを、自分の手で動かす。小学1年生から、Scratch・Python・マインクラフトで。</p>
-                <a href="html/reserve.html" class="hero-cta">無料体験を予約する →</a>
-            </div>
-        </div>
-        <button class="carousel-nav-button carousel-nav-prev" id="carouselPrev" aria-label="前の画像">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </button>
-        <div class="top-image-carousel" id="topImageCarousel">
-            <div class="carousel-image-wrapper">
-                <a href="#top" class="carousel-link">
-                    <img src="images/school_image.png" alt="iTeen 武庫之荘校" class="carousel-main" onerror="this.style.display='none'">
-                    <video src="images/movie/event2016.mp4" class="carousel-hover carousel-video" muted loop playsinline preload="auto" onerror="this.style.display='none'"></video>
-                </a>
-            </div>
-            <div class="carousel-image-wrapper">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoei-QaqK9Dx3bw24wLjOUf9wEEw_e-Di10barhG1qtiWBFw/viewform" class="carousel-link">
-                    <img src="images/event_26_0201_v2.png" alt="iTeen 武庫之荘校 イベント" class="carousel-main" onerror="this.style.display='none'">
-                    <img src="images/mousikomi.png" alt="iTeen 武庫之荘校 イベント 動画" class="carousel-hover" onerror="this.style.display='none'">
-                </a>
-            </div>
-            <div class="carousel-image-wrapper">
-                <a href="#teachers" class="carousel-link">
-                    <img src="images/hikosaka_photo.png" alt="教室長 彦阪吉海" class="carousel-main" onerror="this.style.display='none'">
-                    <img src="images/hikosaka_photo.png" alt="室長 彦阪吉海" class="carousel-hover" onerror="this.style.display='none'">
-                </a>
-            </div>
-            <div class="carousel-image-wrapper">
-                <a href="https://youtu.be/piHBYikre_4" class="carousel-link">
-                    <img src="images/expo2025_4.png" alt="iTeen 武庫之荘校 EXPO2025" class="carousel-main" onerror="this.style.display='none'">
-                    <video src="images/movie/expo2025.mp4" class="carousel-hover" autoplay loop muted playsinline onerror="this.style.display='none'"></video>
-                </a>
-            </div>
-        </div>
-        <button class="carousel-nav-button carousel-nav-next" id="carouselNext" aria-label="次の画像">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </button>
-        <div class="carousel-indicators" id="carouselIndicators">
-            <span class="carousel-indicator active" data-index="0"></span>
-            <span class="carousel-indicator" data-index="1"></span>
-            <span class="carousel-indicator" data-index="2"></span>
-            <span class="carousel-indicator" data-index="3"></span>
-        </div>
-    </section>
-
-    <!-- 教室の芯（2026-10-31 本人指示で最上段に。2026-11-09 トップ簡素化で3行に短縮、全文は html/values.html） -->
-    <section class="tsukuru-section tsukuru-short" id="tsukuru">
-        <div class="container">
-            <h2 class="tsukuru-title">なぜ、自分から「行きたい」と言うのか。</h2>
-            <p class="tsukuru-one">決まった手順をなぞるのではなく、「これを作りたい」から始めるからです。思いどおりに動かなくても、ためして、直して、「動いた！」と声が出る。その一回一回が、また来たくなる理由になります。</p>
-            <p class="tsukuru-more"><a href="html/values.html">教室長の想いを読む →</a></p>
+    <!-- 一番上（2026-12-26 回る画像をやめ、写真1枚と文字だけに） -->
+    <section class="hero-simple" id="top">
+        <img src="images/jugyo.png" alt="ノートパソコンで作品を作る子どもたち" width="684" height="525">
+        <div class="hero-text">
+            <h1><span class="hero-place">武庫之荘の個別指導プログラミング教室</span><span>「行きたい」と自分から言った、</span><span>はじめての習い事。</span></h1>
+            <p class="hero-line">作りたいものを、自分の手で動かす。Scratch・Python・マインクラフトなど</p>
+            <a href="html/reserve.html" class="hero-btn">無料体験を予約する</a>
+            <p class="hero-sub"><a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer">LINEで質問する</a></p>
         </div>
     </section>
 
@@ -187,6 +130,15 @@
                 <div><dt>月謝</dt><dd>月11,000円から<br><a href="html/price.html">料金を見る →</a></dd></div>
                 <div><dt>場所</dt><dd>阪急武庫之荘駅から<br>北へ徒歩10分</dd></div>
             </dl>
+        </div>
+    </section>
+
+    <!-- 教室の芯（全文は html/values.html） -->
+    <section class="tsukuru-section tsukuru-short" id="tsukuru">
+        <div class="container">
+            <h2 class="tsukuru-title">なぜ、自分から「行きたい」と言うのか。</h2>
+            <p class="tsukuru-one">決まった手順をなぞるのではなく、「これを作りたい」から始めるからです。思いどおりに動かなくても、ためして、直して、「動いた！」と声が出る。その一回一回が、また来たくなる理由になります。</p>
+            <p class="tsukuru-more"><a href="html/values.html">教室長の想いを読む →</a></p>
             <nav class="p-jump" aria-label="保護者様の気になること">
                 <a href="#courses">何をするの？</a>
                 <a href="#fit">ついていける？</a>
@@ -232,14 +184,11 @@
         <div class="container">
             <p class="p-q">ついていける？</p>
             <h2>決まった手順をなぞる授業ではありません</h2>
-            <div class="p-two">
-                <img src="images/jugyo.png" alt="講師が横について教える個別指導の様子" loading="lazy">
-                <ul class="p-points">
-                    <li><strong>個別指導</strong>講師1人に生徒3人まで。お子さまのペースで進めるので、置いてけぼりになりません。</li>
-                    <li><strong>はじめてでも大丈夫</strong>ふだんパソコンにさわらない子も、最後まで作りきっています。</li>
-                    <li><strong>作りたいものから始める</strong>「これを作りたい」を出発点に、講師が横で一緒に考えます。</li>
-                </ul>
-            </div>
+            <ul class="p-points p-points-row">
+                <li><strong>個別指導</strong>講師1人に生徒3人まで。お子さまのペースで進めるので、置いてけぼりになりません。</li>
+                <li><strong>はじめてでも大丈夫</strong>ふだんパソコンにさわらない子も、最後まで作りきっています。</li>
+                <li><strong>作りたいものから始める</strong>「これを作りたい」を出発点に、講師が横で一緒に考えます。</li>
+            </ul>
         </div>
     </section>
 
@@ -340,6 +289,15 @@
         </div>
     </section>
 
+    <!-- 新しいブログ3件（中身は js/blog-data.js） -->
+    <section class="p-block" id="blog">
+        <div class="container">
+            <h2>新しいブログ</h2>
+            <ul class="p-blog" id="blog-preview"></ul>
+            <p class="p-link"><a href="html/blog/index.html">ブログ一覧へ →</a></p>
+        </div>
+    </section>
+
     <!-- 無料体験 -->
     <section class="p-block p-cta" id="reservation">
         <div class="container">
@@ -376,7 +334,7 @@
                     <div class="footer-sitemap-title">アクセス</div>
                     <a href="#access" class="footer-sitemap-link">アクセス・営業時間</a>
                     <a href="html/contact.html" class="footer-sitemap-link">お問い合わせ</a>
-                    <a href="tel:06-6438-8277" class="footer-sitemap-link">☎ 06-6438-8277</a>
+                    <a href="tel:06-6438-8277" class="footer-sitemap-link">06-6438-8277</a>
                 </div>
                 <div class="footer-sitemap-column">
                     <div class="footer-sitemap-title">SNS</div>
@@ -390,7 +348,7 @@
                 </div>
                 <div class="footer-sitemap-column">
                     <div class="footer-sitemap-title">管理</div>
-                    <a href="html/admin/login.html" class="footer-sitemap-link">🔒 ログイン</a>
+                    <a href="html/admin/login.html" class="footer-sitemap-link">ログイン</a>
                 </div>
             </div>
             
@@ -415,176 +373,40 @@
     </footer>
 
     <!-- 固定体験予約ボタン -->
-    <a href="html/reserve.html" class="fixed-cta-btn">📋 無料体験予約・相談はこちら</a>
-
-    <script src="./js/carousel.js"></script>
+    <a href="html/reserve.html" class="fixed-cta-btn is-hidden" id="fixed-cta">無料体験を予約する</a>
 
     <script>
-        // 授業風景カルーセルの自動スクロール
+        // 新しいブログ3件。手で作った記事をすぐ出し、編集画面から足した記事が届いたら並べ直す
         (function() {
-            const atmosphereCarousel = document.getElementById('atmosphere-carousel');
-            if (!atmosphereCarousel) return;
-            
-            const cards = atmosphereCarousel.querySelectorAll('.atmosphere-card');
-            if (cards.length === 0) return;
-            
-            let currentIndex = 0;
-            let autoScrollInterval = null;
-            let isUserScrolling = false;
-            let scrollTimeout = null;
-            let isAnimating = false;
-            
-            // スムーズなスクロールアニメーション関数
-            function smoothScrollTo(targetPosition, duration = 2000) {
-                if (isAnimating) return;
-                isAnimating = true;
-                
-                const startPosition = atmosphereCarousel.scrollLeft;
-                const distance = targetPosition - startPosition;
-                const startTime = performance.now();
-                
-                function animate(currentTime) {
-                    const elapsed = currentTime - startTime;
-                    const progress = Math.min(elapsed / duration, 1);
-                    
-                    // イージング関数（ease-in-out）
-                    const easeInOut = progress < 0.5
-                        ? 2 * progress * progress
-                        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-                    
-                    const currentPosition = startPosition + (distance * easeInOut);
-                    atmosphereCarousel.scrollLeft = currentPosition;
-                    
-                    if (progress < 1) {
-                        requestAnimationFrame(animate);
-                    } else {
-                        isAnimating = false;
-                    }
-                }
-                
-                requestAnimationFrame(animate);
+            const list = document.getElementById('blog-preview');
+            if (!list || !window.BlogData) return;
+            function show(articles) {
+                list.replaceChildren(...articles.slice(0, 3).map(a => window.BlogData.createItem(a, 'html/blog/')));
             }
-            
-            // 次のカードにスクロール
-            function scrollToNext() {
-                if (isUserScrolling || isAnimating) return;
-                
-                currentIndex = (currentIndex + 1) % cards.length;
-                const card = cards[currentIndex];
-                const cardLeft = card.offsetLeft;
-                const cardWidth = card.offsetWidth;
-                const containerWidth = atmosphereCarousel.offsetWidth;
-                
-                // カードが表示領域の中央に来るようにスクロール
-                const scrollPosition = cardLeft - (containerWidth / 2) + (cardWidth / 2);
-                
-                smoothScrollTo(scrollPosition, 2000); // 2秒かけてスムーズにスクロール
+            const first = window.BlogData.getStatic();
+            show(first);
+            window.BlogData.getArticles().then(all => {
+                if (all.length !== first.length) show(all);
+            });
+        })();
+
+        // 下の固定ボタンは、同じ予約ボタンが画面に見えている間（一番上と「無料体験へ」）は隠す
+        (function() {
+            const btn = document.getElementById('fixed-cta');
+            const areas = [document.getElementById('top'), document.getElementById('reservation')];
+            function update() {
+                const inView = areas.some(el => {
+                    const r = el.getBoundingClientRect();
+                    return r.bottom > 0 && r.top < window.innerHeight;
+                });
+                btn.classList.toggle('is-hidden', inView);
             }
-            
-            // ユーザーがスクロールしているか検知
-            atmosphereCarousel.addEventListener('scroll', () => {
-                if (isAnimating) return; // アニメーション中は無視
-                
-                isUserScrolling = true;
-                
-                // スクロールが止まったら、自動スクロールを再開
-                clearTimeout(scrollTimeout);
-                scrollTimeout = setTimeout(() => {
-                    isUserScrolling = false;
-                    // 現在表示されているカードのインデックスを更新
-                    const scrollLeft = atmosphereCarousel.scrollLeft;
-                    let closestIndex = 0;
-                    let closestDistance = Infinity;
-                    
-                    cards.forEach((card, index) => {
-                        const cardLeft = card.offsetLeft;
-                        const cardCenter = cardLeft + (card.offsetWidth / 2);
-                        const containerCenter = scrollLeft + (atmosphereCarousel.offsetWidth / 2);
-                        const distance = Math.abs(cardCenter - containerCenter);
-                        
-                        if (distance < closestDistance) {
-                            closestDistance = distance;
-                            closestIndex = index;
-                        }
-                    });
-                    
-                    currentIndex = closestIndex;
-                }, 1000); // 1秒間スクロールが止まったら再開
-            });
-            
-            // マウスホバー時は自動スクロールを一時停止
-            atmosphereCarousel.addEventListener('mouseenter', () => {
-                if (autoScrollInterval) {
-                    clearInterval(autoScrollInterval);
-                    autoScrollInterval = null;
-                }
-            });
-            
-            atmosphereCarousel.addEventListener('mouseleave', () => {
-                if (!autoScrollInterval) {
-                    autoScrollInterval = setInterval(scrollToNext, 3000);
-                }
-            });
-            
-            // 3秒ごとに自動スクロール
-            autoScrollInterval = setInterval(scrollToNext, 3000);
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
         })();
     </script>
-
-    <script>
-        // カルーセル動画のホバー時再生/停止制御
-        (function() {
-            const carouselWrappers = document.querySelectorAll('.carousel-image-wrapper');
-            
-            carouselWrappers.forEach(wrapper => {
-                const video = wrapper.querySelector('.carousel-video');
-                if (!video) return;
-                
-                // ホバー開始時：動画を再生
-                wrapper.addEventListener('mouseenter', () => {
-                    video.currentTime = 0; // 最初から再生
-                    video.play().catch(err => {
-                        console.log('Video playback failed:', err);
-                    });
-                });
-                
-                // ホバー終了時：動画を停止
-                wrapper.addEventListener('mouseleave', () => {
-                    video.pause();
-                    video.currentTime = 0; // 最初に戻す
-                });
-            });
-        })();
-    </script>
-
-    <script>
-        // ブログ最新記事プレビュー（データは js/blog-data.js を共通利用）
-        (function() {
-            const grid = document.getElementById('blog-preview-grid');
-            if (!grid || !window.BlogData) return;
-
-            window.BlogData.getArticles().then(articles => {
-                const latest = articles.slice(0, 3);
-                grid.innerHTML = latest.map(article => {
-                    const href = 'html/blog/' + article.href;
-                    const thumbnail = article.thumbnail
-                        ? `<img src="${article.thumbnail.startsWith('http') ? article.thumbnail : 'html/blog/' + article.thumbnail}" alt="${article.title}">`
-                        : '';
-                    return `
-                    <article class="blog-preview-item">
-                        ${thumbnail}
-                        <div class="blog-preview-meta">${article.date}｜${article.category}</div>
-                        <h3>${article.title}</h3>
-                        <a href="${href}">続きを読む →</a>
-                    </article>`;
-                }).join('');
-            }).catch(err => {
-                console.warn('ブログ記事の読み込みに失敗しました:', err);
-                grid.innerHTML = '';
-            });
-        })();
-    </script>
-
-        <script src="js/site-nav.js"></script>
+    <script src="js/site-nav.js"></script>
 </body>
 </html>

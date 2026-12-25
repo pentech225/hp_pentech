@@ -47,49 +47,86 @@
 
     <section class="blog-article-section">
         <div class="container">
-            <!-- ============================================ -->
-            <!-- 以下を編集してください -->
-            <!-- ============================================ -->
-            
+            <p class="crumb"><a href="../../index.html">ホーム</a> ＞ <a href="index.html">ブログ</a></p>
+
+            <!-- ここから下を書きかえる。使わない所は消す -->
             <div class="article-header">
-                <div class="article-meta">
-                    <span class="article-date">2026.02.15</span>
-                    <span class="article-category">イベント</span>
-                </div>
-                <h1 class="article-title">記事タイトルをここに入力してください</h1>
+                <h1 class="article-title">題は短く（スマホで2行まで）</h1>
+                <!-- 副題がいるときだけ -->
+                <p class="article-subtitle">副題をここに</p>
+                <!-- 分類は「お知らせ」「教室の様子」「子育てと学び」のどれか1つ -->
+                <div class="article-meta"><span>2026.01.01</span><span>お知らせ</span></div>
             </div>
+
+            <!-- 本文に書いてあることだけで3行 -->
+            <div class="sum">
+                <h2>3行でわかること</h2>
+                <ul>
+                    <li>1行目</li>
+                    <li>2行目</li>
+                    <li>3行目</li>
+                </ul>
+            </div>
+            <!-- 日付や数字の断りがいるときだけ -->
+            <p class="note">○年○月○日の時点の内容です。</p>
+
+            <!-- 目次は、見出し（h2）が3つ以上のときだけ -->
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 id="toc-title">目次</h2>
+                <ol>
+                    <li><a href="#one">見出し1</a></li>
+                    <li><a href="#two">見出し2</a></li>
+                    <li><a href="#three">見出し3</a></li>
+                </ol>
+            </nav>
 
             <div class="article-content">
-                <p>ここに記事の冒頭文を入力してください。</p>
-                
-                <h2>見出し2（大見出し）</h2>
-                <p>見出し2の下に本文を書きます。</p>
-                
-                <h3>見出し3（中見出し）</h3>
-                <p>見出し3の下に本文を書きます。</p>
-                
-                <ul>
-                    <li>リスト項目1</li>
-                    <li>リスト項目2</li>
-                </ul>
-                
-                <p>重要なポイントは<strong>このように強調</strong>できます。</p>
-                
-                <blockquote>引用文や重要なメッセージをここに入力できます。</blockquote>
+                <p>書き出し。</p>
+
+                <h2 id="one">見出し1</h2>
+                <p>本文。大事な所は<strong>太字</strong>にする。</p>
+
+                <h2 id="two">見出し2</h2>
+                <p>数字や学年ごとの違いは、文より表が読みやすい。</p>
+                <table>
+                    <thead><tr><th scope="col">学年</th><th scope="col" class="num">時間</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">小学生</th><td class="num">60分</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="three">見出し3</h2>
+                <p>本文。</p>
             </div>
-            
-            <!-- ============================================ -->
+
+            <!-- 予約とLINE。どの記事も同じ -->
+            <div class="cta">
+                <p>お子さまが楽しめそうか、60分の無料体験で見てみてください。</p>
+                <div>
+                    <a href="../reserve.html" class="btn btn-main">無料体験を予約する</a>
+                    <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="btn">LINEで質問する</a>
+                </div>
+            </div>
+
+            <!-- 出典があるときだけ -->
+            <div class="sources">
+                <h2>出典（○年○月○日確認）</h2>
+                <ol>
+                    <li>出どころの名前「記事や資料の題」（日付）</li>
+                </ol>
+            </div>
+
+            <!-- ほかの記事を2本 -->
+            <div class="more">
+                <h2>ほかの記事</h2>
+                <ul>
+                    <li><a href="26_1225_01.html">学校の「情報」の学びが変わる予定です<small>2026.12.25</small></a></li>
+                    <li><a href="26_1101_02.html">「やりたくてたまらない」は、育てられる<small>2026.11.01</small></a></li>
+                </ul>
+                <a href="index.html">ブログ一覧へ</a>
+            </div>
         </div>
     </section>
-
-    <div class="article-navigation">
-        <a href="index.html" class="nav-link">← ブログ一覧に戻る</a>
-        <a href="index.html" class="nav-link">次の記事 →</a>
-    </div>
-
-    <div class="back-to-list">
-        <a href="index.html" class="nav-link">ブログ一覧に戻る</a>
-    </div>
 
     <footer>
         <p><a href="../../index.html#access">アクセス・営業時間はこちら</a></p>

@@ -40,35 +40,6 @@
 
     <!-- 共通CSS -->
     <link rel="stylesheet" href="../../css/blog.css">
-    <style>
-        /* この記事用：図と出典（school/mukonoso/CLAUDE.md のデザイン指針に合わせ、角丸・装飾背景は使わない） */
-        .article-content figure {
-            margin: 35px 0 40px;
-        }
-        .article-content figure img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 0;
-            margin: 0 auto;
-        }
-        .article-content figcaption {
-            font-size: 0.85rem;
-            color: #666;
-            margin-top: 10px;
-            line-height: 1.6;
-        }
-        .article-content .sources {
-            margin-top: 50px;
-            font-size: 0.9rem;
-            line-height: 1.8;
-            color: #555;
-        }
-        .article-content .sources li {
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
-    </style>
     <link rel="stylesheet" href="../../css/layout.css">
 </head>
 <body>
@@ -103,13 +74,32 @@
 
     <section class="blog-article-section">
         <div class="container">
+            <p class="crumb"><a href="../../index.html">ホーム</a> ＞ <a href="index.html">ブログ</a></p>
             <div class="article-header">
-                <div class="article-meta">
-                    <span class="article-date">2026.11.01</span>
-                    <span class="article-category">教室長からのメッセージ</span>
-                </div>
-                <h1 class="article-title">道具を使いこなすと、見える世界が変わる<br>― AIで動画を作って気づいた「問い」の変化</h1>
+                <h1 class="article-title">道具を使いこなすと、見える世界が変わる</h1>
+                <p class="article-subtitle">AIで動画を作って気づいた「問い」の変化</p>
+                <div class="article-meta"><span>2026.11.01</span><span>子育てと学び</span></div>
             </div>
+
+            <div class="sum">
+                <h2>3行でわかること</h2>
+                <ul>
+                    <li>自分で動画を作り始めたら、ふだん見る動画にも「どう作ったのか」と問いが浮かぶようになりました</li>
+                    <li>道具を使いこなすと質問が変わり、見えるものも変わると考えています</li>
+                    <li>子どもたちにも、「使う側」から「作る側」に変わる瞬間を味わってほしいです</li>
+                </ul>
+            </div>
+
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 id="toc-title">目次</h2>
+                <ol>
+                    <li><a href="#question">ただ見ていた動画に、問いが立つようになった</a></li>
+                    <li><a href="#tool">ツールを使いこなすと、質問が変わる</a></li>
+                    <li><a href="#others">自分の見る目が変わると、周りの見る目も変わる</a></li>
+                    <li><a href="#brain">脳は、使えば使うほど強くなる</a></li>
+                    <li><a href="#kids">子どもたちにも「作る側」の目を</a></li>
+                </ol>
+            </nav>
 
             <div class="article-content">
                 <p>
@@ -124,7 +114,7 @@
                     <figcaption>私がAIで作った動画の一場面。Grok Imagineで生成しました</figcaption>
                 </figure>
 
-                <h2>ただ見ていた動画に、問いが立つようになった</h2>
+                <h2 id="question">ただ見ていた動画に、問いが立つようになった</h2>
                 <p>
                     これまでは、SNSやYouTubeで流れてくる動画を見ても、内容しか見ていませんでした。
                     これは何で作っているんだろう、と考えるための知識がなかったのです。
@@ -159,7 +149,7 @@
                     自分の手で一度作ってみると、作り手がどこで工夫し、どこで苦労しているのかが分かります。だから、アンテナが立つのです。
                 </p>
 
-                <h2>ツールを使いこなすと、質問が変わる</h2>
+                <h2 id="tool">ツールを使いこなすと、質問が変わる</h2>
                 <p>
                     これは動画に限った話ではないと思います。
                     道具を使いこなせるようになると、<strong>質問が変わります</strong>。
@@ -171,7 +161,7 @@
                     同じ景色を見ていても、作る側に立った人には、その裏側の仕組みが見えてくるのです。
                 </p>
 
-                <h2>自分の見る目が変わると、周りの見る目も変わる</h2>
+                <h2 id="others">自分の見る目が変わると、周りの見る目も変わる</h2>
                 <p>
                     視座の転換が起きると、変わるのは自分の見る目だけではありません。<strong>周りが自分を見る目も変わってきます</strong>。
                 </p>
@@ -185,7 +175,7 @@
                     それでも、そうやってチャンスをどんどん掴んでいくためには、<strong>自分の持っている手は、多ければ多いほどいい</strong>と私は考えています。
                 </p>
 
-                <h2>脳は、使えば使うほど強くなる</h2>
+                <h2 id="brain">脳は、使えば使うほど強くなる</h2>
                 <p>
                     脳は使わないと衰え、使えば使うほど強く、たくましくなっていきます。これは気合いの話ではなく、研究でも示されています。
                 </p>
@@ -204,7 +194,7 @@
                     新しい道具を覚え、作ってみて、問いが立つ。この繰り返しそのものが、脳にとっての筋トレなのだと思います。
                 </p>
 
-                <h2>子どもたちにも「作る側」の目を</h2>
+                <h2 id="kids">子どもたちにも「作る側」の目を</h2>
                 <p>
                     今の子どもたちは、生まれたときから動画やゲームに囲まれています。でも、その多くは「使う側」「見る側」としての関わりです。
                 </p>
@@ -221,26 +211,35 @@
                     これからも、一人ひとりと向き合いながら教室を運営してまいります。
                 </p>
 
+            </div>
+
+            <div class="cta">
+                <p>お子さまが楽しめそうか、60分の無料体験で見てみてください。</p>
+                <div>
+                    <a href="../reserve.html" class="btn btn-main">無料体験を予約する</a>
+                    <a href="https://page.line.me/555qxcak?oat_content=url&openQrModal=true" target="_blank" rel="noopener noreferrer" class="btn">LINEで質問する</a>
+                </div>
+            </div>
+
                 <div class="sources">
-                    <p><strong style="color: var(--text);">出典・参考</strong></p>
+                    <h2>出典・参考</h2>
                     <ul>
                         <li>Maguire, E. A. ほか (2000) "Navigation-related structural change in the hippocampi of taxi drivers." <em>Proceedings of the National Academy of Sciences</em>, 97(8), 4398–4403.（<a href="https://doi.org/10.1073/pnas.070039597" target="_blank" rel="noopener noreferrer">論文ページ</a>）</li>
                         <li>Draganski, B. ほか (2004) "Neuroplasticity: Changes in grey matter induced by training." <em>Nature</em>, 427, 311–312.（<a href="https://doi.org/10.1038/427311a" target="_blank" rel="noopener noreferrer">論文ページ</a>）</li>
                         <li>いずれも大人を対象とした研究です。脳の変化と、記事中の「見る目が変わる」という私自身の体験とを直接結びつけて確かめたものではありません。</li>
                     </ul>
                 </div>
+
+            <div class="more">
+                <h2>ほかの記事</h2>
+                <ul>
+                    <li><a href="26_1101_03.html">子どもが伸び続けるのは「ちょうどいい課題」があるとき<small>2026.11.01</small></a></li>
+                    <li><a href="26_1101_02.html">「やりたくてたまらない」は、育てられる<small>2026.11.01</small></a></li>
+                </ul>
+                <a href="index.html">ブログ一覧へ</a>
             </div>
         </div>
     </section>
-
-    <div class="article-navigation">
-        <a href="index.html" class="nav-link">← ブログ一覧に戻る</a>
-        <a href="index.html" class="nav-link">次の記事 →</a>
-    </div>
-
-    <div class="back-to-list">
-        <a href="index.html" class="nav-link">ブログ一覧に戻る</a>
-    </div>
 
     <footer>
         <p><a href="../../index.html#access">アクセス・営業時間はこちら</a></p>
