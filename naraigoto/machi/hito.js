@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var URL_ = '';
+  var URL_ = 'https://script.google.com/macros/s/AKfycbwDhES5Fo6HE0HoA21EdNpZJgqbhG9Tvyk9nPQ64nVPAtFyqjgIb7ODB4bXupVs7JOv/exec';
   var KEY = 'naraigoto_hito', Q = new URLSearchParams(location.search), el = document.getElementById('hito'), sent = {};
   function show(d) {
     if (!d || !(d.no > 0) || !(d.total > 0)) return;
