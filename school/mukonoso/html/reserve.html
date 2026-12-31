@@ -1381,24 +1381,23 @@
     <script>
         // 3Dプリンター体験モード（年賀状のQR: reserve.html?from=nenga3d）
         // 通常も3Dモードも、カレンダーの「体験可能枠」がある時間だけ「〇」になる。
-        // 3Dモードはさらに、下の SLOTS_3D の日と時間だけに絞る（カレンダーの枠と両方そろった時間が「〇」）。
+        // 表に出る期間は、通常が今日から2か月先まで、3Dモードは LAST_DAY_3D まで。
         // 申込が入っても枠は自動では埋まらない。予約が決まったら、カレンダーの「体験可能枠」からその時間を外す。
         const PAGE_PARAMS = new URLSearchParams(location.search);
         const MODE_3D = (PAGE_PARAMS.get('from') || '') === 'nenga3d';
         const SLOT_KEYWORD = '体験可能枠';
-        const TUE_3D = ['17:00', '18:00', '19:00'];          // 火曜 17〜20時
-        const WED_3D = ['16:00', '17:00', '18:00', '19:00']; // 水曜 16〜20時
-        const SLOTS_3D = {
-            '2027-01-12': TUE_3D,
-            '2027-01-13': WED_3D,
-            '2027-01-19': TUE_3D,
-            '2027-01-20': WED_3D,
-            '2027-01-26': TUE_3D,
-            '2027-01-27': WED_3D
-        };
+        const LAST_DAY_3D = '2027-03-31'; // 3Dプリンター体験を受け付ける最後の日
         let calendarLoaded = false; // カレンダーを読み終えるまで、3Dモードは「〇」を出さない
-        function isOutside3D(dateStr, time) {
-            return MODE_3D && (!calendarLoaded || !(SLOTS_3D[dateStr] || []).includes(time));
+        function isOutside3D(dateStr) {
+            return MODE_3D && (!calendarLoaded || dateStr > LAST_DAY_3D);
+        }
+        // 表に出す最後の日（通常は base の2か月先。3Dモードは LAST_DAY_3D、過ぎたあとは通常と同じ）
+        function getLastDay(base) {
+            const last3D = new Date(LAST_DAY_3D + 'T23:59:59');
+            if (MODE_3D && base <= last3D) return last3D;
+            const d = new Date(base);
+            d.setMonth(d.getMonth() + 2);
+            return d;
         }
         const SUBJECT_PREFIX = MODE_3D ? '【3Dプリンター体験】' : '';
         if (MODE_3D) {
@@ -1472,6 +1471,7 @@
                     `timeMin=${startDate.toISOString()}&` +
                     `timeMax=${endDate.toISOString()}&` +
                     `singleEvents=true&` +
+                    (MODE_3D ? 'maxResults=2500&' : '') + // 指定なしは250件までで、期間が長い3Dモードは3月分が切れるおそれがある
                     `orderBy=startTime`;
                 
                 const response = await fetch(url);
@@ -1512,8 +1512,7 @@
         async function updateUnavailableTimes() {
             try {
                 const now = new Date();
-                const endDate = new Date(now);
-                endDate.setMonth(endDate.getMonth() + 2); // 今日から数えて2ヶ月先まで取得
+                const endDate = getLastDay(now); // 通常は今日から数えて2ヶ月先まで取得
                 
                 const events = await fetchGoogleCalendarEvents(now, endDate);
                 
@@ -1537,8 +1536,7 @@
                 // すべての日付のすべての時間スロットを初期状態で予約不可として設定
                 // （体験可能枠の時間帯のみ後で予約可能に変更）
                 const allDates = [];
-                const calendarEndDate = new Date(today);
-                calendarEndDate.setMonth(calendarEndDate.getMonth() + 2);
+                const calendarEndDate = getLastDay(today);
                 calendarEndDate.setHours(23, 59, 59, 999);
                 const currentDate = new Date(today);
                 while (currentDate <= calendarEndDate) {
@@ -1802,13 +1800,12 @@
             return date < today;
         }
         
-        // 2ヶ月先までの日付かどうかを判定
+        // 表に出す最後の日（通常は2ヶ月先）より後の日付かどうかを判定
         function isBeyondTwoMonths(dateStr) {
             const date = new Date(dateStr + 'T00:00:00');
-            const twoMonthsLater = new Date(today);
-            twoMonthsLater.setMonth(twoMonthsLater.getMonth() + 2);
-            twoMonthsLater.setHours(23, 59, 59, 999);
-            return date > twoMonthsLater;
+            const lastDay = getLastDay(today);
+            lastDay.setHours(23, 59, 59, 999);
+            return date > lastDay;
         }
         
         // カレンダーを生成（グリッド形式）
@@ -1816,10 +1813,9 @@
             const grid = document.getElementById('calendar-grid');
             grid.innerHTML = '';
             
-            // 今日から2ヶ月先までの日付を取得
+            // 今日から最後の日（通常は2ヶ月先）までの日付を取得
             const dates = [];
-            const endDate = new Date(today);
-            endDate.setMonth(endDate.getMonth() + 2);
+            const endDate = getLastDay(today);
             endDate.setHours(23, 59, 59, 999);
             
             const currentDate = new Date(today);
@@ -1888,7 +1884,7 @@
                     const isPastDate = isPast(dateStr);
                     const isBeyondTwoMonthsDate = isBeyondTwoMonths(dateStr);
                     const unavailableForDate = unavailableTimes[dateStr] || [];
-                    const isUnavailable = unavailableForDate.includes(slot.start) || isOutside3D(dateStr, slot.start);
+                    const isUnavailable = unavailableForDate.includes(slot.start) || isOutside3D(dateStr);
 
                     if (isPastDate || isBeyondTwoMonthsDate) {
                         cell.classList.add('past');
