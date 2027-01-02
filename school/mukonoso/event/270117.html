@@ -122,6 +122,7 @@
         <div class="container">
             <h2 class="event-title" style="font-size: 1.8rem;">参加申し込み</h2>
             <p class="event-subtitle" style="font-size: 1rem;">2027年1月17日(日) 14:00〜15:00（60分・親子で参加）</p>
+            <p id="seat-status" style="text-align: center; font-weight: bold;" aria-live="polite"></p>
 
             <div class="form-group">
                 <label class="form-label" for="child-name-input">お子さんのお名前<span class="required">※必須</span></label>
@@ -159,7 +160,7 @@
             </div>
 
             <div class="form-group">
-                <label for="email-input" class="form-label">メールアドレス<span class="optional">（任意・ご連絡に使います）</span></label>
+                <label for="email-input" class="form-label">メールアドレス<span class="optional">（任意・ご入力いただくと確認メールが届きます）</span></label>
                 <input type="email" id="email-input" class="form-input" placeholder="例：example@email.com">
                 <div class="error-message" id="email-error-message">正しいメールアドレスを入力してください。</div>
             </div>
@@ -186,7 +187,8 @@
         <div class="container">
             <h2 class="event-title">お申し込みありがとうございます</h2>
             <p id="summary" style="white-space: pre-line;"></p>
-            <p>1月17日(日) 14:00に、iTeen 武庫之荘校（尼崎市武庫之荘5-6-1）にお越しください。参加の確定は、教室からご連絡します。数日たっても連絡がないときは、お電話（<a href="tel:06-6438-8277">06-6438-8277</a>）でお知らせください。</p>
+            <p>1月17日(日) 14:00に、iTeen 武庫之荘校（尼崎市武庫之荘5-6-1）にお越しください。ご都合が悪くなったときは、お電話（<a href="tel:06-6438-8277">06-6438-8277</a>）でお知らせください。</p>
+            <p id="mail-status"></p>
             <p><a href="../index.html">ホームに戻る</a></p>
         </div>
     </section>
@@ -197,9 +199,9 @@
     </footer>
 
     <script>
-        const EVENT_NAME = '親子で株勝負＆こどもNISAのお話';
         const EVENT_DATE = '2027年1月17日(日)';
-        const TIME_SLOT = '1/17 14:00〜15:00（株イベント）'; // 枠管理シートのキー
+        const FORM_URL = 'https://script.google.com/macros/s/AKfycbzPXAZVRxj1wjnSTRawBWXqhDxrofkjD87mIlA2FANO6uGO5pNvyQCy-jY_aC1H80o1/exec'; // 1/17専用の受付（GAS）
+        let isFull = false;
         const $ = id => document.getElementById(id);
         const val = id => $(id).value.trim();
 
@@ -262,11 +264,23 @@
             $(id + '-error-message').classList.toggle('show', bad);
         }
         function update() {
-            $('submit-button').disabled = !(val('child-name-input') && phoneOk() && emailOk());
+            $('submit-button').disabled = isFull || !(val('child-name-input') && phoneOk() && emailOk());
         }
         $('form-section').addEventListener('input', update);
         $('phone-input').addEventListener('blur', () => mark('phone', !!val('phone-input') && !phoneOk()));
         $('email-input').addEventListener('blur', () => mark('email', !emailOk()));
+
+        function showFull() {
+            isFull = true;
+            $('seat-status').textContent = '定員に達したため、受付を締め切りました。';
+            $('submit-button').textContent = '受付を締め切りました';
+            update();
+        }
+        fetch(FORM_URL).then(r => r.json()).then(s => {
+            if (!s.ok) return;
+            if (s.full) showFull();
+            else $('seat-status').textContent = `残り${s.remaining}人（お子さんと保護者の合計）`;
+        }).catch(() => {}); // 残り人数が読めなくても申込はできる。定員は受付側でも確かめる
 
         function summaryText() {
             return [
@@ -287,34 +301,41 @@
         }
 
         $('submit-button').onclick = () => {
-            const url = typeof CONFIG !== 'undefined' && CONFIG.EVENT_GOOGLE_APPS_SCRIPT_URL;
-            if (!url) { alert('送信できませんでした。お手数ですが、お電話（06-6438-8277）でお申し込みください。'); return; }
             const btn = $('submit-button');
             btn.disabled = true;
             btn.textContent = '送信中...';
-            const list = children();
             const data = {
-                school_type: EVENT_NAME,
-                date: EVENT_DATE,
-                time_slot: TIME_SLOT,
-                child_name: list[0].name,
-                children: list,
+                children: children(),
+                adults: Number(val('adult-count')),
                 phone: val('phone-input'),
-                // 共用の自動返信は会場の文面が別のイベント用のため使わない。アドレスは message に入れて教室へ届ける
-                email: '未入力',
-                message: [
-                    `【保護者の人数】${val('adult-count')}人`,
-                    val('email-input') && `【メール】${val('email-input')}`,
-                    val('question-textarea') && `【事前質問】${val('question-textarea')}`,
-                    val('message-textarea') && `【その他】${val('message-textarea')}`
-                ].filter(Boolean).join('\n')
+                email: val('email-input'),
+                question: val('question-textarea'),
+                note: val('message-textarea')
             };
-            fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) })
-                .then(showThankYou)
+            fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.error === 'full') {
+                        showFull();
+                        alert('申し訳ありません。定員に達したため、受付を締め切りました。');
+                        return;
+                    }
+                    if (!res.ok) throw new Error(res.error);
+                    if (res.duplicate) { // 前の申込のまま。今回の入力は入っていないので、一覧は出さない
+                        showThankYou();
+                        document.querySelector('#thank-you-section h2').textContent = 'すでにお申し込みを受け付けています';
+                        $('summary').textContent = '同じお名前とお電話番号のお申し込みが、すでに入っています。今回ご入力いただいた内容は反映されていません。人数やメールアドレスなどの変更は、お電話（06-6438-8277）でお知らせください。';
+                        return;
+                    }
+                    $('mail-status').textContent = res.mailed
+                        ? '確認メールをお送りしました。届かないときは、迷惑メールのフォルダもご確認ください。'
+                        : 'この画面を保存しておいてください。';
+                    showThankYou();
+                })
                 .catch(() => {
-                    alert('申し込みの送信に失敗しました。お手数ですが、お電話（06-6438-8277）でお申し込みください。');
-                    btn.disabled = false;
+                    alert('申し込みの送信を確認できませんでした。お手数ですが、お電話（06-6438-8277）でお知らせください。');
                     btn.textContent = '申し込みを送信する';
+                    update();
                 });
         };
     </script>
